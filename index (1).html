@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#24365e"><title>Little Check-in</title>
+<style>
+:root{--bg:#f5f3ee;--paper:#fffefa;--ink:#302f2b;--muted:#89867d;--line:#e9e5dc;--sage:#718477;--sage2:#e9eee9;--rose:#c58e86;--gold:#c4a66b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+.app{max-width:780px;margin:auto;padding:14px 16px 20px;min-height:100svh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.brand{display:flex;align-items:center;gap:10px}.mark{width:34px;height:34px;border-radius:12px;background:var(--sage2);display:grid;place-items:center;color:var(--sage)}h1{font-size:19px;letter-spacing:-.4px;margin:0;font-weight:700}.subtitle{font-size:11px;color:var(--muted)}
+.nav{display:flex;gap:6px;background:#e6eefa;padding:4px;border-radius:13px;margin-bottom:10px}.nav button,.periods button{flex:1;border:0;background:transparent;color:#77746c;padding:8px;border-radius:10px;font:inherit;cursor:pointer}.nav button.active,.periods button.active{background:var(--paper);color:var(--ink);box-shadow:0 1px 4px #29251b12}
+main{flex:1;min-height:0}.sheet{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:15px;box-shadow:0 5px 24px #30291b08}
+.datebar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}.datebar h2{font-size:16px;margin:0}.datebar input{border:1px solid var(--line);border-radius:9px;padding:7px 9px;background:white;color:var(--ink);font:inherit;font-size:12px}
+.field{margin-top:11px}.field-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px}.field-head b{font-size:13px}.field-head small{font-size:10px;color:var(--muted)}
+.options{display:grid;gap:7px}.cry-options{grid-template-columns:repeat(3,1fr)}.mood-options{grid-template-columns:repeat(6,1fr)}.stress-options{grid-template-columns:repeat(5,1fr)}
+.opt{position:relative;min-width:0}.opt input{position:absolute;opacity:0;inset:0}.opt label{height:52px;border:1px solid var(--line);border-radius:11px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;color:#6f6b63;transition:.15s}.cry-options label{height:37px;font-size:12px}.opt input:checked+label{border-color:var(--sage);background:var(--sage2);color:#3d5545;box-shadow:inset 0 0 0 1px var(--sage)}
+.opt label span{font-size:9px;line-height:1.1}.mood-options svg{width:27px;height:27px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}.stress-options svg{width:27px;height:27px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.bottom-fields{display:grid;grid-template-columns:1fr 1.5fr;gap:10px;margin-top:12px}.mini-field{background:#f0f6fe;border:1px solid var(--line);border-radius:11px;padding:9px}.mini-field b{display:block;font-size:12px;margin-bottom:5px}.mini-field input{width:100%;border:0;border-bottom:1px solid #dcd7cc;background:transparent;padding:4px 2px;color:var(--ink);font:inherit;outline:none}.sleep-wrap{display:flex;align-items:center;gap:6px}.sleep-wrap input{max-width:75px}.sleep-wrap small{color:var(--muted)}
+.actions{display:flex;gap:8px;margin-top:12px}.actions button{border:0;border-radius:10px;padding:9px 14px;font:inherit;font-size:12px;cursor:pointer}.save{background:var(--sage);color:white;flex:1}.clear{background:#e6eefa;color:#69665f}
+.note{font-size:10px;color:var(--muted);text-align:center;margin-top:7px}
+.periods{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:#e6eefa;padding:4px;border-radius:11px;margin-bottom:10px}.periods button{font-size:12px;padding:7px 3px}
+.summary-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.summary-head h2{font-size:16px;margin:0}.summary-head input{border:1px solid var(--line);border-radius:9px;padding:6px;font:inherit;font-size:11px;max-width:145px;background:#fff}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{padding:11px;background:#f0f6fe;border:1px solid var(--line);border-radius:12px}.stat strong{font-size:21px;display:block;font-weight:650}.stat small{font-size:10px;color:var(--muted)}
+.section-title{font-size:12px;font-weight:650;margin:15px 0 8px}.visual-list{display:grid;gap:8px}.visual-row{display:grid;grid-template-columns:60px 1fr 25px;gap:8px;align-items:center;font-size:11px}.bar{height:8px;border-radius:9px;background:#e6eefa;overflow:hidden}.bar i{height:100%;display:block;background:#6f9bd8;border-radius:9px}.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tag{font-size:10px;padding:5px 8px;border-radius:20px;background:#e6eefa;color:#67645c}.tag b{color:var(--ink);margin-left:3px}
+.entries{max-height:220px;overflow:auto}.entry{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:11px}.entry:last-child{border:0}.entry small{display:block;color:var(--muted);font-size:10px}.entry button{border:0;border-radius:8px;background:#e6eefa;padding:6px 9px;font-size:10px;color:var(--ink)}
+.empty{font-size:11px;color:var(--muted);padding:12px 0}.export-row{display:flex;justify-content:flex-end;gap:7px;margin-top:10px}.export-row button{border:1px solid var(--line);background:transparent;border-radius:9px;padding:7px 10px;font:inherit;font-size:10px;color:var(--muted)}
+footer{text-align:center;font-size:10px;color:#a19d93;padding-top:9px}
+.hidden{display:none!important}
+@media(max-width:420px){.app{padding:10px 10px 12px}.sheet{padding:11px}.mood-options,.stress-options{gap:5px}.opt label{height:48px}.mood-options svg,.stress-options svg{width:24px;height:24px}.opt label span{font-size:8px}.field{margin-top:9px}.bottom-fields{margin-top:9px}.actions{margin-top:9px}}
+@media(max-height:700px){.app{padding-top:7px;padding-bottom:8px}.sheet{padding:10px}.field{margin-top:7px}.opt label{height:43px}.cry-options label{height:32px}.bottom-fields{margin-top:8px}.actions{margin-top:8px}}
+</style><link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.json"><link rel="icon" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#24365e;--paper:#fafcff;--ink:#1f2b47;--muted:#5a6885;--line:#c6d8f0;--sage:#2f4a7d;--sage2:#dcebfc}
+body{font:15px/1.5 Mali,system-ui,sans-serif}
+h1{font-size:22px;color:#f3f8ff}header .subtitle{color:#d5e4fa}.mark{background:var(--paper)}
+.nav{background:#1a2847;margin-bottom:0;border-radius:12px 12px 0 0}.nav button{color:#d5e4fa;font-size:15px}
+.sheet{border-radius:4px 16px 16px 4px;padding:18px 16px 18px 34px;position:relative;box-shadow:4px 5px 0 #a9c6ee,7px 9px 18px #0004;background:repeating-linear-gradient(transparent 0 31px,#cfdde6 31px 32px),var(--paper)}
+.sheet::before{content:"";position:absolute;left:23px;top:0;bottom:0;border-left:2px solid #8fb6e8}
+.sheet::after{content:"";position:absolute;left:7px;top:14px;bottom:14px;width:9px;background:radial-gradient(circle,#24365e 4px,transparent 5px) 0 0/9px 32px}
+.periods{margin-top:8px}footer{color:#d5e4fa}
+.subtitle,.field-head small,.note,.stat small,.tag,.entry small,.entry button,.export-row button,.empty,footer,.periods button{font-size:12px}
+.field-head b,.mini-field b,.section-title,.entry,.visual-row,.actions button,.datebar input,.cry-options label{font-size:14px}
+.field-head{flex-wrap:wrap}.opt label{height:auto!important;min-height:58px;padding:4px 1px}.cry-options label{min-height:44px}
+.opt label span{font-size:11px}.opt input:focus-visible+label{outline:3px solid #2f4a7d}
+.mini-field input{font-size:16px}.visual-row{grid-template-columns:84px 1fr 25px}
+@media(max-width:420px){.mood-options{grid-template-columns:repeat(3,1fr)}}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1f2b47;color:#fff;padding:10px 18px;border-radius:20px;width:max-content;max-width:90%;z-index:9}
+#toast:empty{display:none}
+#cal{margin-bottom:14px}.cal-nav{display:flex;justify-content:space-between;align-items:center}.cal-nav button{border:0;background:var(--sage2);border-radius:8px;width:40px;height:36px;font:inherit;cursor:pointer}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:6px;text-align:center;font-size:12px}
+.cal-grid button{min-width:0;height:50px;padding:2px 0;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);font:12px Mali,sans-serif;display:flex;flex-direction:column;align-items:center;cursor:pointer}
+.cal-grid button.now{border:2px solid var(--sage)}.cal-grid button:disabled{opacity:.35}.cal-grid svg{width:26px;height:26px}
+.periods{grid-template-columns:1fr 1fr;margin-top:10px}.sheet#writePage{background:var(--paper)}.field{margin-top:18px}.bottom-fields,.actions{margin-top:18px}
+.actions button{min-height:46px}#del{display:block;margin:12px auto 0;border:0;background:none;color:#a3455a;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;min-height:36px}
+summary{cursor:pointer;text-align:center;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--sage2)}
+.deco{font-size:18px;letter-spacing:2px}
+.sheet{border-radius:8px 22px 22px 8px}.opt label,.actions button,.mini-field,.cal-grid button,summary{border-radius:14px}
+#writePage::after,#summaryPage .sheet::after{background:radial-gradient(circle,#24365e 4px,transparent 5px) 0 0/9px 32px}
+.datebar h2::after{content:" ⭐"}.actions .save::before{content:"💙 "}
+.mark{border-radius:50%;font-size:20px}footer::before{content:"🐳 "}
+.opt input:checked+label{transform:translateY(-2px)}
+.datebar h2::after,.actions .save::before,footer::before{content:none}.fi{vertical-align:middle}
+.opt input:checked+label{border-color:#e58aa8;background:#fdeaf1;box-shadow:inset 0 0 0 1px #e58aa8}
+.cal-grid button.now{border-color:#e58aa8}.bar i{background:linear-gradient(90deg,#6f9bd8,#f6b8cc)}
+.sheet::before{border-color:#f6b8cc}
+.mood-options svg,.stress-options svg{width:36px;height:36px}
+.mark{background:#fde0ea}
+.nav button.active,.periods button.active{background:#f9bdd2;color:#24365e}
+.actions .save{background:#f28fb3;color:#1f2b47;font-weight:700}.actions .clear{background:#fde8f0}
+#writePage,#summaryPage .sheet{box-shadow:4px 5px 0 #f6a9c4,7px 9px 18px #0004;border-color:#f6b8cc}
+.mini-field,summary{background:#fdeef4;border-color:#f6b8cc}.field-head b,.mini-field b{color:#2f4a7d}
+.field-head b::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#f28fb3;margin-right:7px}
+.sheet::before{border-color:#f28fb3}header h1{color:#ffd3e2}
+#writePage{border-top:8px solid #f6a9c4}
+.box{background:#fdeef4;color:#1f2b47;border:1px solid #f6a9c4;border-radius:14px;padding:10px 12px;margin-bottom:10px;font-size:13px;overflow-wrap:anywhere;max-height:120px;overflow:auto}
+.box div{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}.box button,#more-note{border:1px solid #f6a9c4;background:#fff;color:#1f2b47;border-radius:10px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer}
+#more-note{display:block;margin:12px 0 0}#long{width:100%;margin-top:8px;border:1px solid #f6b8cc;border-radius:14px;padding:10px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+</style></head>
+<body><div class="app">
+<header><div class="brand"><div class="mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 33C2 22 7 8 15 9q4 1 5 5q1-4 5-5c8-1 13 13-5 24z" fill="#f28fb3" stroke="#24365e" stroke-width="2.5" stroke-linejoin="round"/></svg></div><div><h1>Little Check-in</h1><div class="subtitle">ไดอารี่สั้น ๆ ของวันนี้</div></div></div><div class="deco"><svg width="52" height="52" viewBox="0 0 40 40" aria-hidden="true"><g stroke="#24365e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 30a6 6 0 0 1 0-12 8 8 0 0 1 15-1 7 7 0 0 1 1 13z" fill="#bcd8f8"/><path d="M32 6q1 5 6 6q-5 1-6 6q-1-5-6-6q5-1 6-6z" fill="#f6b8cc"/></g></svg></div></header>
+<div id="remind" class="box hidden">ยังไม่ได้สำรองบันทึกมาสักพักแล้ว<div><button id="backupNow">สำรองเลย</button><button id="later">ไว้ก่อน</button></div></div>
+<nav class="nav"><button class="active" data-page="write">บันทึกวันนี้</button><button data-page="summary">สรุปภาพรวม</button></nav>
+<main>
+<section id="writePage" class="sheet">
+ <div id="memory" class="box hidden"><span id="memText"></span><div><button id="memClose">ปิด</button></div></div>
+ <div class="datebar"><h2>วันนี้เป็นอย่างไรบ้าง?</h2><input id="date" type="date"></div>
+ <div class="field"><div class="field-head"><b>ร้องไห้ไหม</b></div><div class="options cry-options">
+  <div class="opt"><input type="radio" name="cry" id="c1" value="Yes"><label for="c1">ร้อง</label></div><div class="opt"><input type="radio" name="cry" id="c2" value="A little bit"><label for="c2">นิดหน่อย</label></div><div class="opt"><input type="radio" name="cry" id="c3" value="No"><label for="c3">ไม่ได้ร้อง</label></div>
+ </div></div>
+ <div class="field"><div class="field-head"><b>อารมณ์วันนี้</b></div><div class="options mood-options">
+  <div class="opt"><input type="radio" name="mood" id="m1" value="เศร้ามาก"><label for="m1"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#24365e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="21" r="16" fill="#8fb6e8"/><path d="M11 19l6 2M29 19l-6 2M14 30q6-6 12 0" fill="none"/><path d="M13 23q-4 6 0 7t0-7" fill="#ffffff"/></g></svg><span>เศร้ามาก</span></label></div>
+  <div class="opt"><input type="radio" name="mood" id="m2" value="อ่อนไหว"><label for="m2"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#24365e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="21" r="16" fill="#bcd8f8"/><circle cx="14" cy="20" r="1.6" fill="#24365e" stroke="none"/><circle cx="26" cy="20" r="1.6" fill="#24365e" stroke="none"/><circle cx="10" cy="25" r="2.6" fill="#f6b8cc" stroke="none"/><circle cx="30" cy="25" r="2.6" fill="#f6b8cc" stroke="none"/><path d="M15 28q5-3 10 0" fill="none"/><path d="M31 6q-5 7 0 8t0-8" fill="#8fb6e8"/></g></svg><span>อ่อนไหว</span></label></div>
+  <div class="opt"><input type="radio" name="mood" id="m3" value="เฉย ๆ"><label for="m3"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#24365e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="21" r="16" fill="#e3eefc"/><circle cx="14" cy="20" r="1.6" fill="#24365e" stroke="none"/><circle cx="26" cy="20" r="1.6" fill="#24365e" stroke="none"/><circle cx="10" cy="25" r="2.6" fill="#f6b8cc" stroke="none"/><circle cx="30" cy="25" r="2.6" fill="#f6b8cc" stroke="none"/><path d="M15 28h10" fill="none"/></g></svg><span>เฉย ๆ</span></label></div>
+  <div class="opt"><input type="radio" name="mood" id="m4" value="ดี"><label for="m4"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#24365e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="21" r="16" fill="#d3e6fb"/><circle cx="14" cy="20" r="1.6" fill="#24365e" stroke="none"/><circle cx="26" cy="20" r="1.6" fill="#24365e" stroke="none"/><circle cx="10" cy="25" r="2.6" fill="#f6b8cc" stroke="none"/><circle cx="30" cy="25" r="2.6" fill="#f6b8cc" stroke="none"/><path d="M14 26q6 6 12 0" fill="none"/></g></svg><span>ดี</span></label></div>
+  <div class="opt"><input type="radio" name="mood" id="m5" value="กังวล"><label for="m5"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#24365e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="21" r="16" fill="#bcd8f8"/><path d="M11 16l6-2M29 16l-6-2" fill="none"/><circle cx="14" cy="20" r="1.6" fill="#24365e" stroke="none"/><circle cx="26" cy="20" r="1.6" fill="#24365e" stroke="none"/><path d="M13 29q3.5-4 7 0t7 0" fill="none"/></g></svg><span>กังวล</span></label></div>
+  <div class="opt"><input type="radio" name="mood" id="m6" value="มีความสุข"><label for="m6"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#24365e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="21" r="16" fill="#fbd3df"/><path d="M11 21q3-4 6 0M23 21q3-4 6 0" fill="none"/><circle cx="10" cy="25" r="2.6" fill="#f6b8cc" stroke="none"/><circle cx="30" cy="25" r="2.6" fill="#f6b8cc" stroke="none"/><path d="M13 26q7 10 14 0z" fill="#ffffff"/></g></svg><span>มีความสุข</span></label></div>
+ </div></div>
+ <div class="field"><div class="field-head"><b>ความเครียด</b></div><div class="options stress-options">
+  <div class="opt"><input type="radio" name="stress" id="s1" value="หนักมาก"><label for="s1"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#24365e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M11 33a8 8 0 0 1-1-16 10 10 0 0 1 19-2 9 9 0 0 1 1 18z" fill="#8fb6e8"/><path d="M20 3l-4 7h6l-3 6" fill="#f6b8cc"/><path d="M12 23l5 2M28 23l-5 2M15 30q5-3 10 0" fill="none"/></g></svg><span>หนักมาก</span></label></div>
+  <div class="opt"><input type="radio" name="stress" id="s2" value="มึนงง"><label for="s2"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#24365e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M11 33a8 8 0 0 1-1-16 10 10 0 0 1 19-2 9 9 0 0 1 1 18z" fill="#d9d5f4"/><path d="M13 23a2 2 0 1 1 2 2M27 23a2 2 0 1 0-2 2M15 30q2.5-2 5 0t5 0" fill="none"/></g></svg><span>มึนงง</span></label></div>
+  <div class="opt"><input type="radio" name="stress" id="s3" value="ตึงเครียด"><label for="s3"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#24365e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M11 33a8 8 0 0 1-1-16 10 10 0 0 1 19-2 9 9 0 0 1 1 18z" fill="#bcd8f8"/><circle cx="14" cy="24" r="1.6" fill="#24365e" stroke="none"/><circle cx="26" cy="24" r="1.6" fill="#24365e" stroke="none"/><path d="M14 20l4 1M26 20l-4 1M16 29h8" fill="none"/><path d="M32 5l-3 5M36 11l-5 2" fill="none"/></g></svg><span>ตึงเครียด</span></label></div>
+  <div class="opt"><input type="radio" name="stress" id="s4" value="ไม่สบายใจ"><label for="s4"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#24365e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M11 33a8 8 0 0 1-1-16 10 10 0 0 1 19-2 9 9 0 0 1 1 18z" fill="#e3eefc"/><circle cx="15" cy="24" r="1.6" fill="#24365e" stroke="none"/><circle cx="25" cy="24" r="1.6" fill="#24365e" stroke="none"/><path d="M16 30q4-3 8 0" fill="none"/><path d="M33 6q-4 6 0 7t0-7" fill="#8fb6e8"/></g></svg><span>ไม่สบายใจ</span></label></div>
+  <div class="opt"><input type="radio" name="stress" id="s5" value="สงบ"><label for="s5"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#24365e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M11 33a8 8 0 0 1-1-16 10 10 0 0 1 19-2 9 9 0 0 1 1 18z" fill="#fbd3df"/><path d="M12 24q3 3 6 0M22 24q3 3 6 0M16 28q4 3 8 0" fill="none"/></g></svg><span>สงบ</span></label></div>
+ </div></div>
+ <div class="bottom-fields"><div class="mini-field"><b>นอนกี่ชั่วโมง</b><div class="sleep-wrap"><input id="sleep" type="number" min="0" max="24" step=".5" placeholder="7.5"><small>ชม.</small></div></div><div class="mini-field"><b>คำของวันนี้</b><input id="word" type="text" maxlength="40" placeholder="วันนี้เป็นวันที่..."></div></div>
+ <button id="more-note" type="button" aria-expanded="false">เขียนเพิ่ม</button><textarea id="long" class="hidden" rows="5" aria-label="บันทึกยาว" placeholder="เล่าให้สมุดฟังหน่อย"></textarea>
+ <div class="actions"><button class="save" id="save"><svg class="fi" width="18" height="18" viewBox="0 0 40 40" aria-hidden="true"><g stroke="#24365e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 33C2 22 7 8 15 9q4 1 5 5q1-4 5-5c8-1 13 13-5 24z" fill="#f6b8cc"/></g></svg> บันทึกวันนี้</button><button class="clear" id="clear">ล้าง</button></div><button id="del" class="hidden">ลบบันทึกวันนี้</button>
+</section>
+<section id="summaryPage" class="hidden">
+ <div class="sheet"><div id="cal"></div><details id="more"><summary>ดูรายละเอียด</summary>
+ <div class="periods"><button class="active" data-period="monthly">เดือน</button><button data-period="yearly">ปี</button></div>
+<div class="summary-head"><h2 id="sumTitle">สรุปรายวัน</h2><input type="date" id="anchor"></div><div id="rangeHint" class="subtitle" style="margin:-4px 0 10px">แสดงข้อมูลของวันที่เลือก</div>
+ <div class="cards"><div class="stat"><strong id="count">0</strong><small>วันที่บันทึก</small></div><div class="stat"><strong id="avgSleep">—</strong><small>นอนเฉลี่ย (ชม.)</small></div><div class="stat"><strong id="cries">0</strong><small>วันที่ร้องไห้</small></div></div>
+ <div class="section-title">อารมณ์ในช่วงนี้</div><div id="moodChart" class="visual-list empty">ยังไม่มีข้อมูลในช่วงนี้</div>
+ <div class="section-title">ความเครียดในช่วงนี้</div><div id="stressChart" class="visual-list empty">ยังไม่มีข้อมูลในช่วงนี้</div>
+ <div class="section-title">บันทึกในช่วงนี้</div><div class="entries" id="entries"><div class="empty">ยังไม่มีข้อมูล</div></div>
+ <div class="export-row"><button id="export">สำรองข้อมูล</button><button id="importBtn">นำเข้าข้อมูล</button><input type="file" id="importFile" accept=".json" class="hidden"></div>
+ </details></div>
+</section>
+</main><footer>เก็บข้อมูลไว้ในเบราว์เซอร์เครื่องนี้ · ไม่ส่งขึ้นเซิร์ฟเวอร์</footer></div>
+<div id="toast" role="status"></div>
+<script>
+const esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');let timer,drafts={},cur;
+function toast(m){const t=document.getElementById('toast');t.textContent=m;clearTimeout(timer);timer=setTimeout(()=>t.textContent='',2500)}
+const $=id=>document.getElementById(id),KEY='little-checkin-2570-v2';let data={};try{data=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+const today=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+$('date').value=today();$('anchor').value=today();let period='monthly';
+function val(n){return document.querySelector(`input[name="${n}"]:checked`)?.value||''}
+function pick(n,v){document.querySelectorAll(`input[name="${n}"]`).forEach(x=>x.checked=x.value===v)}
+function load(){cur=$('date').value;$('del').classList.toggle('hidden',!data[cur]);let e=drafts[cur]||data[cur]||{};['cry','mood','stress'].forEach(n=>pick(n,e[n]||''));$('sleep').value=e.sleep??'';$('word').value=e.word||'';$('long').value=e.note||'';openNote(!!e.note);memory()}
+$('date').onchange=load;
+$('del').onclick=()=>{const d=$('date').value;if(!data[d]||!confirm('ลบบันทึกของวันที่ '+fmt(d)+' ใช่ไหม ลบแล้วกู้คืนไม่ได้'))return;delete data[d];delete drafts[d];localStorage.setItem(KEY,JSON.stringify(data));load();render();toast('ลบแล้ว')};
+const keep=()=>{drafts[cur]={cry:val('cry'),mood:val('mood'),stress:val('stress'),sleep:$('sleep').value,word:$('word').value,note:$('long').value}};
+$('writePage').addEventListener('input',e=>{if(e.target.id!=='date')keep()});
+$('save').onclick=()=>{let d=$('date').value;if(!d)return toast('เลือกวันที่ก่อนนะ');let e={cry:val('cry'),mood:val('mood'),stress:val('stress'),sleep:$('sleep').value===''?'':Number($('sleep').value),word:$('word').value.trim(),note:$('long').value.trim()};if(!Object.values(e).some(x=>x!==''))return toast('กรอกข้อมูลอย่างน้อย 1 ช่องก่อนนะ');data[d]=e;delete drafts[d];$('del').classList.remove('hidden');localStorage.setItem(KEY,JSON.stringify(data));$('anchor').value=d;toast('บันทึกเรียบร้อยแล้ว')};
+$('clear').onclick=()=>{['cry','mood','stress'].forEach(n=>pick(n,''));$('sleep').value='';$('word').value='';$('long').value='';keep()};
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));$('writePage').classList.toggle('hidden',b.dataset.page!=='write');$('summaryPage').classList.toggle('hidden',b.dataset.page!=='summary');if(b.dataset.page==='summary')render()});
+document.querySelectorAll('.periods button').forEach(b=>b.onclick=()=>{period=b.dataset.period;document.querySelectorAll('.periods button').forEach(x=>x.classList.toggle('active',x===b));render()});$('anchor').onchange=render;
+function dateRange(anchor,p){let d=new Date(anchor+'T12:00:00'),start=new Date(d),end=new Date(d);if(p==='daily'){}else if(p==='monthly'){start=new Date(d.getFullYear(),d.getMonth(),1);end=new Date(d.getFullYear(),d.getMonth()+1,0)}else{start=new Date(d.getFullYear(),0,1);end=new Date(d.getFullYear(),11,31)}let f=x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`;return [f(start),f(end)]}
+function chart(id,field,items){let c={};items.forEach(e=>{if(e[field])c[e[field]]=(c[e[field]]||0)+1});let a=Object.entries(c).sort((x,y)=>y[1]-x[1]),total=a.reduce((s,x)=>s+x[1],0);$(id).classList.toggle('empty',!a.length);$(id).innerHTML=a.length?a.map(([k,n])=>`<div class="visual-row"><span>${esc(k)}</span><div class="bar"><i style="width:${n/total*100}%"></i></div><b>${n}</b></div>`).join(''):'ยังไม่มีข้อมูลในช่วงนี้'}
+function fmt(k){let [y,m,d]=k.split('-');return `${d}/${m}/${y}`}
+function calendar(){const c=$('cal');const [y,m]=($('anchor').value||today()).split('-').map(Number);
+const title=new Date(y,m-1,1).toLocaleDateString('th-TH',{month:'long',year:'numeric'});
+let h=['อา','จ','อ','พ','พฤ','ศ','ส'].map(x=>`<b>${x}</b>`).join('')+'<i></i>'.repeat(new Date(y,m-1,1).getDay());
+for(let d=1;d<=new Date(y,m,0).getDate();d++){const k=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`,e=data[k];
+const input=[...document.querySelectorAll('input[name="mood"]')].find(x=>x.value===e?.mood);
+const face=input?input.nextElementSibling.querySelector('svg').outerHTML:e?'<svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#24365e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 32l2-8L27 7l6 6-17 17z" fill="#f6b8cc"/></g></svg>':'';
+h+=`<button class="${k===today()?'now':''}" data-day="${k}" ${k>today()?'disabled':''} aria-label="${d} ${title} ${esc(e?.mood||'')}">${d}${face}</button>`}
+c.innerHTML=`<div class="cal-nav"><button data-step="-1" aria-label="เดือนก่อน">‹</button><b>${title}</b><button data-step="1" aria-label="เดือนถัดไป">›</button></div><div class="cal-grid">${h}</div>`;
+c.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{const n=new Date(y,m-1+Number(b.dataset.step),1);$('anchor').value=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-01`;render()});
+c.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{$('date').value=b.dataset.day;load();document.querySelector('[data-page="write"]').click()})}
+function render(){calendar();let [from,to]=dateRange($('anchor').value||today(),period);$('rangeHint').textContent=period==='daily'?'แสดงข้อมูลของวันที่เลือก':period==='monthly'?'แสดงข้อมูลทั้งเดือนของวันที่เลือก':'แสดงข้อมูลทั้งปีของวันที่เลือก';let keys=Object.keys(data).filter(k=>k>=from&&k<=to).sort().reverse(),items=keys.map(k=>data[k]);$('sumTitle').textContent={daily:'สรุปรายวัน',monthly:'สรุปรายเดือน',yearly:'สรุปรายปี'}[period];$('count').textContent=keys.length;let sl=items.map(x=>x.sleep).filter(x=>typeof x==='number'&&Number.isFinite(x));$('avgSleep').textContent=sl.length?(sl.reduce((a,b)=>a+b,0)/sl.length).toFixed(1):'—';$('cries').textContent=items.filter(x=>x.cry==='Yes'||x.cry==='A little bit').length;chart('moodChart','mood',items);chart('stressChart','stress',items);$('entries').innerHTML=keys.length?keys.map(k=>{let e=data[k];return `<div class="entry"><div><b>${esc(fmt(k))}</b><small>${esc(e.mood||'—')} · ${esc(e.stress||'—')} · ร้องไห้: ${esc({Yes:'ร้อง','A little bit':'นิดหน่อย',No:'ไม่ได้ร้อง'}[e.cry]||'—')} · ${e.sleep!==''&&e.sleep!=null?esc(e.sleep)+' ชม.':'—'} · ${esc(e.word||'—')}</small>${e.note?`<small style="white-space:pre-wrap">${esc(e.note)}</small>`:''}</div><button data-open="${esc(k)}">แก้ไข</button></div>`}).join(''):'<div class="empty">ยังไม่มีข้อมูลในช่วงนี้</div>';document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{$('date').value=b.dataset.open;load();document.querySelector('[data-page="write"]').click()})}
+$('export').onclick=backup;$('backupNow').onclick=backup;
+$('later').onclick=()=>{localStorage.setItem('lc-backup',Date.now()-23*864e5);remind()};
+$('more-note').onclick=()=>openNote($('long').classList.contains('hidden'));
+$('memClose').onclick=()=>{memOff=true;memory()};$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{try{let o=JSON.parse(await e.target.files[0].text());if(!o||Array.isArray(o)||typeof o!=='object')throw 0;data={...data,...o};localStorage.setItem(KEY,JSON.stringify(data));render();toast('นำเข้าข้อมูลแล้ว')}catch(x){toast('ไฟล์ไม่ถูกต้อง')}e.target.value=''};
+function openNote(on){$('long').classList.toggle('hidden',!on);$('more-note').textContent=on?'ซ่อนช่องเขียน':'เขียนเพิ่ม';$('more-note').setAttribute('aria-expanded',on)}
+function memory(){const [y,m,d]=today().split('-').map(Number);let found;
+for(const [yy,mm,label] of [[y,m-1,'เดือนก่อน'],[y-1,m,'ปีก่อน']]){const t=new Date(yy,mm-1,d);if(t.getDate()!==d)continue;
+const k=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;if(data[k]){found=[label,data[k]];break}}
+$('memory').classList.toggle('hidden',!found||!!window.memOff);
+if(found){const [label,e]=found;$('memText').textContent=`${label}ในวันนี้: ${[e.mood,e.word,e.note].filter(Boolean).join(' · ')||'คุณได้บันทึกไว้'}`}}
+function remind(){const has=Object.keys(data).length>0;let t=Number(localStorage.getItem('lc-backup'));if(has&&!t){t=Date.now();localStorage.setItem('lc-backup',t)}
+$('remind').classList.toggle('hidden',!has||Date.now()-t<30*864e5)}
+function done(m){localStorage.setItem('lc-backup',Date.now());remind();toast(m)}
+async function backup(){const json=JSON.stringify(data,null,2),day=today();
+if(window.showDirectoryPicker){try{const root=await showDirectoryPicker({mode:'readwrite',startIn:'documents'});
+const main=await root.getDirectoryHandle('LittleCheckin',{create:true}),dir=await main.getDirectoryHandle(day,{create:true});
+const w=await (await dir.getFileHandle('backup.json',{create:true})).createWritable();await w.write(json);await w.close();
+return done('สำรองแล้วที่ LittleCheckin/'+day)}catch(e){if(e.name==='AbortError')return}}
+const a=document.createElement('a'),u=URL.createObjectURL(new Blob([json],{type:'application/json'}));a.href=u;a.download=`little-checkin-${day}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);done('ดาวน์โหลดไฟล์สำรองแล้ว')}
+load();render();remind();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
