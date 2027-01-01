@@ -1,9 +1,15 @@
 <!doctype html>
 <html lang="th">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#24365e"><title>Little Check-in</title>
 <style>
+@font-face{font-family:Mali;font-weight:400;font-display:swap;src:url(mali-thai-400.woff2) format('woff2');unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:Mali;font-weight:400;font-display:swap;src:url(mali-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2026,U+2039-203A}
+@font-face{font-family:Mali;font-weight:600;font-display:swap;src:url(mali-thai-600.woff2) format('woff2');unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:Mali;font-weight:600;font-display:swap;src:url(mali-latin-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2026,U+2039-203A}
+@font-face{font-family:Mali;font-weight:700;font-display:swap;src:url(mali-thai-700.woff2) format('woff2');unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:Mali;font-weight:700;font-display:swap;src:url(mali-latin-700.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2026,U+2039-203A}
 :root{--bg:#f5f3ee;--paper:#fffefa;--ink:#302f2b;--muted:#89867d;--line:#e9e5dc;--sage:#718477;--sage2:#e9eee9;--rose:#c58e86;--gold:#c4a66b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
 .app{max-width:780px;margin:auto;padding:14px 16px 20px;min-height:100svh;display:flex;flex-direction:column}
@@ -28,7 +34,7 @@ footer{text-align:center;font-size:10px;color:#a19d93;padding-top:9px}
 .hidden{display:none!important}
 @media(max-width:420px){.app{padding:10px 10px 12px}.sheet{padding:11px}.mood-options,.stress-options{gap:5px}.opt label{height:48px}.mood-options svg,.stress-options svg{width:24px;height:24px}.opt label span{font-size:8px}.field{margin-top:9px}.bottom-fields{margin-top:9px}.actions{margin-top:9px}}
 @media(max-height:700px){.app{padding-top:7px;padding-bottom:8px}.sheet{padding:10px}.field{margin-top:7px}.opt label{height:43px}.cry-options label{height:32px}.bottom-fields{margin-top:8px}.actions{margin-top:8px}}
-</style><link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+</style>
 <link rel="manifest" href="manifest.json"><link rel="icon" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{--bg:#24365e;--paper:#fafcff;--ink:#1f2b47;--muted:#5a6885;--line:#c6d8f0;--sage:#2f4a7d;--sage2:#dcebfc}
@@ -84,6 +90,54 @@ summary{cursor:pointer;text-align:center;padding:10px;border:1px solid var(--lin
 .visual-row{grid-template-columns:118px 1fr 44px}.visual-row span{display:flex;align-items:center;gap:6px;font-size:13px}.visual-row span svg{width:24px;height:24px;flex:none}.visual-row b{text-align:right;font-size:12px}
 .section-title{font-size:15px;margin-top:20px}#more{margin-top:20px}
 #summaryPage .sheet{background:var(--paper)}
+.tear{position:absolute;top:2px;left:0;pointer-events:none;display:flex}.tear{align-items:flex-end}.cal-grid .tear .big{width:10px;height:10px}.cal-grid .tear .little{width:8px;height:8px}.cal-grid .tear .mini{width:6px;height:6px;margin-left:-3px}
+.cal-grid button:has(.tear .big){background:#bfdcfb}
+.sym-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.sym-options .opt label{width:100%;min-height:52px;padding:3px 0}.sym-options span{white-space:nowrap;font-size:10px}.sym-options svg{width:26px;height:26px}
+.highlight small{display:block;margin-top:4px;color:#6b7690}
+#writePage.sheet,#summaryPage .sheet{background:#eef3fc}
+.card{background:var(--paper);border:1px solid #dbe4f3;border-radius:18px;padding:12px;margin:0 0 12px}
+.card>h3{margin:0 0 8px;font-size:16px}.card .field{margin-top:12px}.card>h3+.field{margin-top:0}
+.card .section-title{font-size:13px;margin:14px 0 6px}.card>h3+.section-title{margin-top:0}.card .summary-head{margin-top:0}
+.stress-options span{white-space:nowrap;font-size:10px}.stress-options{gap:4px}
+#symBox{margin-top:12px}#symBox summary{cursor:pointer;font-weight:700;padding:10px;border:1px solid #c9d9f0;border-radius:12px}#symBox[open] summary{margin-bottom:8px}
+#symCount{float:right;font-size:12px;color:#c24e77}
+#writePage .actions{position:sticky;bottom:env(safe-area-inset-bottom,0px);padding:8px 0;background:#eef3fc;z-index:5}
+.subnav{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#dfe8f8;border-radius:14px;padding:4px;margin-bottom:12px}
+.subnav button{border:0;background:none;border-radius:11px;min-height:40px;font:inherit;font-size:14px;color:#24365e;cursor:pointer}.subnav button.active{background:#f8bdd0;font-weight:700}
+.med-options{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.med-options .opt label{width:100%;min-height:40px;font-size:12px}
+#medText{width:100%;box-sizing:border-box;margin-top:8px;min-height:40px;padding:0 10px;border:1px solid #c9d9f0;border-radius:12px;font:inherit}
+#unsaved{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:#fff0b8;color:#24365e;border-radius:10px;padding:1px 10px;font-size:11px;white-space:nowrap}
+.cal-grid button.pred{opacity:1}.cal-note{margin-top:8px}
+.cal-grid .pred .marks svg{width:14px;height:14px}
+#pinBtn{display:block;margin:10px auto;background:none;border:1px solid currentColor;border-radius:12px;color:#c9d6f0;padding:8px 14px;font:inherit;font-size:13px}
+#lock{position:fixed;inset:0;display:grid;place-items:center;padding:20px;z-index:50}#lock.hidden{display:none}#lock .card{width:min(280px,100%);text-align:center;color:#24365e}
+#pin{width:100%;box-sizing:border-box;font-size:24px;text-align:center;letter-spacing:10px;padding:8px;border:1px solid #c9d9f0;border-radius:12px}
+#lock button{display:block;width:100%;min-height:42px;margin-top:8px;border:0;border-radius:12px;background:#e6eefb;font:inherit;color:#24365e}#lock #lockOk{background:#f8bdd0;font-weight:700}#lock button.hidden{display:none}
+/* ปรับให้ใช้มือเดียวสะดวก */
+.app{padding:12px 10px calc(86px + env(safe-area-inset-bottom,0px))}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:780px;z-index:8;border-radius:20px 20px 0 0;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 14px #0003}
+.nav button{min-height:52px;border-radius:14px}
+#writePage.sheet,#summaryPage .sheet{padding:12px 10px;border-radius:22px}
+.sheet::before,.sheet::after{display:none}
+.card{padding:14px 12px;box-shadow:0 2px 8px #24365e12}
+button,summary,.opt label{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:active,summary:active{filter:brightness(.94)}
+.opt input:active+label{border-color:#e58aa8}
+html{scroll-padding-bottom:150px}
+button:focus-visible,summary:focus-visible{outline:3px solid #2f4a7d;outline-offset:2px}
+.cry-options label{min-height:50px}.mark-options .opt label{width:64px;min-height:52px}
+.sym-options .opt label{min-height:60px}.sym-options span{font-size:11px}.med-options .opt label{min-height:46px;font-size:13px}
+.bottom-fields{grid-template-columns:1fr;margin-top:0}.mini-field input{min-height:40px}
+.sleep-chips{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
+.sleep-chips button{min-height:40px;padding:0;border:1px solid #f6b8cc;border-radius:12px;background:#fff;font:inherit;color:#24365e}
+.sleep-chips button.on{background:#f8bdd0;font-weight:700}
+#writePage .actions{bottom:calc(68px + env(safe-area-inset-bottom,0px))}.actions button{min-height:52px;font-size:16px}
+#toast{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+body:has(#writePage :is(input[type=text],input[type=number],textarea):focus) .nav{display:none}
+body:has(#writePage :is(input[type=text],input[type=number],textarea):focus) #writePage .actions{position:static}
+#clear{background:none;font-size:13px;min-height:44px;text-decoration:underline}
+.mark-options .opt label{width:84px;flex-direction:column}
+#search{width:100%;padding:8px 10px;border:1px solid #c9d9f0;border-radius:12px;font:inherit;font-size:16px;margin-top:10px}
 </style></head>
 <body><div class="app">
 <header><div class="brand"><div class="mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 33C2 22 7 8 15 9q4 1 5 5q1-4 5-5c8-1 13 13-5 24z" fill="#f28fb3" stroke="#24365e" stroke-width="2.5" stroke-linejoin="round"/></svg></div><div><h1>Little Check-in</h1><div class="subtitle">ไดอารี่สั้น ๆ ของวันนี้</div></div></div><div class="deco"><svg width="52" height="52" viewBox="0 0 40 40" aria-hidden="true"><g stroke="#24365e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 30a6 6 0 0 1 0-12 8 8 0 0 1 15-1 7 7 0 0 1 1 13z" fill="#bcd8f8"/><path d="M32 6q1 5 6 6q-5 1-6 6q-1-5-6-6q5-1 6-6z" fill="#f6b8cc"/></g></svg></div></header>
@@ -93,15 +147,13 @@ summary{cursor:pointer;text-align:center;padding:10px;border:1px solid var(--lin
 <section id="writePage" class="sheet">
  <div id="memory" class="box hidden"><span id="memText"></span><div><button id="memClose">ปิด</button></div></div>
  <div class="datebar"><h2>วันนี้เป็นอย่างไรบ้าง?</h2><input id="date" type="date"></div>
- <div class="field"><div class="field-head"><b>ร้องไห้ไหม</b></div><div class="options cry-options">
-  <div class="opt"><input type="radio" name="cry" id="c1" value="Yes"><label for="c1">ร้อง</label></div><div class="opt"><input type="radio" name="cry" id="c2" value="A little bit"><label for="c2">นิดหน่อย</label></div><div class="opt"><input type="radio" name="cry" id="c3" value="No"><label for="c3">ไม่ได้ร้อง</label></div>
- </div></div>
+ <div class="card"><h3>ความรู้สึก</h3>
  <div class="field"><div class="field-head"><b>อารมณ์วันนี้</b></div><div class="options mood-options">
   <div class="opt"><input type="radio" name="mood" id="m1" value="เศร้ามาก"><label for="m1"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#24365e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="21" r="16" fill="#8fb6e8"/><path d="M11 19l6 2M29 19l-6 2M14 30q6-6 12 0" fill="none"/><path d="M13 23q-4 6 0 7t0-7" fill="#ffffff"/></g></svg><span>เศร้ามาก</span></label></div>
+  <div class="opt"><input type="radio" name="mood" id="m5" value="กังวล"><label for="m5"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#24365e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="21" r="16" fill="#bcd8f8"/><path d="M11 16l6-2M29 16l-6-2" fill="none"/><circle cx="14" cy="20" r="1.6" fill="#24365e" stroke="none"/><circle cx="26" cy="20" r="1.6" fill="#24365e" stroke="none"/><path d="M13 29q3.5-4 7 0t7 0" fill="none"/></g></svg><span>กังวล</span></label></div>
   <div class="opt"><input type="radio" name="mood" id="m2" value="อ่อนไหว"><label for="m2"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#24365e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="21" r="16" fill="#bcd8f8"/><circle cx="14" cy="20" r="1.6" fill="#24365e" stroke="none"/><circle cx="26" cy="20" r="1.6" fill="#24365e" stroke="none"/><circle cx="10" cy="25" r="2.6" fill="#f6b8cc" stroke="none"/><circle cx="30" cy="25" r="2.6" fill="#f6b8cc" stroke="none"/><path d="M15 28q5-3 10 0" fill="none"/><path d="M31 6q-5 7 0 8t0-8" fill="#8fb6e8"/></g></svg><span>อ่อนไหว</span></label></div>
   <div class="opt"><input type="radio" name="mood" id="m3" value="เฉย ๆ"><label for="m3"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#24365e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="21" r="16" fill="#e3eefc"/><circle cx="14" cy="20" r="1.6" fill="#24365e" stroke="none"/><circle cx="26" cy="20" r="1.6" fill="#24365e" stroke="none"/><circle cx="10" cy="25" r="2.6" fill="#f6b8cc" stroke="none"/><circle cx="30" cy="25" r="2.6" fill="#f6b8cc" stroke="none"/><path d="M15 28h10" fill="none"/></g></svg><span>เฉย ๆ</span></label></div>
   <div class="opt"><input type="radio" name="mood" id="m4" value="ดี"><label for="m4"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#24365e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="21" r="16" fill="#d3e6fb"/><circle cx="14" cy="20" r="1.6" fill="#24365e" stroke="none"/><circle cx="26" cy="20" r="1.6" fill="#24365e" stroke="none"/><circle cx="10" cy="25" r="2.6" fill="#f6b8cc" stroke="none"/><circle cx="30" cy="25" r="2.6" fill="#f6b8cc" stroke="none"/><path d="M14 26q6 6 12 0" fill="none"/></g></svg><span>ดี</span></label></div>
-  <div class="opt"><input type="radio" name="mood" id="m5" value="กังวล"><label for="m5"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#24365e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="21" r="16" fill="#bcd8f8"/><path d="M11 16l6-2M29 16l-6-2" fill="none"/><circle cx="14" cy="20" r="1.6" fill="#24365e" stroke="none"/><circle cx="26" cy="20" r="1.6" fill="#24365e" stroke="none"/><path d="M13 29q3.5-4 7 0t7 0" fill="none"/></g></svg><span>กังวล</span></label></div>
   <div class="opt"><input type="radio" name="mood" id="m6" value="มีความสุข"><label for="m6"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#24365e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="21" r="16" fill="#fbd3df"/><path d="M11 21q3-4 6 0M23 21q3-4 6 0" fill="none"/><circle cx="10" cy="25" r="2.6" fill="#f6b8cc" stroke="none"/><circle cx="30" cy="25" r="2.6" fill="#f6b8cc" stroke="none"/><path d="M13 26q7 10 14 0z" fill="#ffffff"/></g></svg><span>มีความสุข</span></label></div>
  </div></div>
  <div class="field"><div class="field-head"><b>ความเครียด</b></div><div class="options stress-options">
@@ -111,50 +163,92 @@ summary{cursor:pointer;text-align:center;padding:10px;border:1px solid var(--lin
   <div class="opt"><input type="radio" name="stress" id="s4" value="ไม่สบายใจ"><label for="s4"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#24365e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M11 33a8 8 0 0 1-1-16 10 10 0 0 1 19-2 9 9 0 0 1 1 18z" fill="#e3eefc"/><circle cx="15" cy="24" r="1.6" fill="#24365e" stroke="none"/><circle cx="25" cy="24" r="1.6" fill="#24365e" stroke="none"/><path d="M16 30q4-3 8 0" fill="none"/><path d="M33 6q-4 6 0 7t0-7" fill="#8fb6e8"/></g></svg><span>ไม่สบายใจ</span></label></div>
   <div class="opt"><input type="radio" name="stress" id="s5" value="สงบ"><label for="s5"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#24365e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M11 33a8 8 0 0 1-1-16 10 10 0 0 1 19-2 9 9 0 0 1 1 18z" fill="#fbd3df"/><path d="M12 24q3 3 6 0M22 24q3 3 6 0M16 28q4 3 8 0" fill="none"/></g></svg><span>สงบ</span></label></div>
  </div></div>
- <div class="field"><div class="field-head"><b>สัญลักษณ์ของวันนี้</b></div><div class="options mark-options">
-  <div class="opt"><input type="checkbox" id="period" aria-label="หยดน้ำ"><label for="period"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#24365e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4C14 13 8 19 8 26a12 11 0 0 0 24 0c0-7-6-13-12-22z" fill="#ef6f7e"/><path d="M15 26h.1M25 26h.1" stroke-width="3.5"/><path d="M17.5 29q2.500 2.500 5 0" fill="none" stroke-width="2"/></g></svg></label></div><div class="opt"><input type="checkbox" id="heart" aria-label="หัวใจ"><label for="heart"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#24365e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 35C1 23 5 7 14 7q5 0 6 6q1-6 6-6c9 0 13 16-6 28z" fill="#f6a9c4"/><path d="M15 19h.1M25 19h.1" stroke-width="3.5"/><path d="M17.5 23q2.500 2.500 5 0" fill="none" stroke-width="2"/></g></svg></label></div>
+ <div class="field"><div class="field-head"><b>ร้องไห้ไหม</b></div><div class="options cry-options">
+  <div class="opt"><input type="radio" name="cry" id="c1" value="Yes"><label for="c1">ร้อง</label></div><div class="opt"><input type="radio" name="cry" id="c2" value="A little bit"><label for="c2">นิดหน่อย</label></div><div class="opt"><input type="radio" name="cry" id="c3" value="No"><label for="c3">ไม่ได้ร้อง</label></div>
  </div></div>
- <div class="bottom-fields"><div class="mini-field"><b>นอนกี่ชั่วโมง</b><div class="sleep-wrap"><input id="sleep" type="number" min="0" max="24" step=".5" placeholder="7.5"><small>ชม.</small></div></div><div class="mini-field"><b>คำของวันนี้</b><input id="word" type="text" maxlength="40" placeholder="วันนี้เป็นวันที่..."></div></div>
+ </div>
+ <div class="card"><h3>ร่างกาย</h3>
+ <div class="field"><div class="field-head"><b>สัญลักษณ์ของวันนี้</b></div><div class="options mark-options">
+  <div class="opt"><input type="checkbox" id="period"><label for="period"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#24365e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4C14 13 8 19 8 26a12 11 0 0 0 24 0c0-7-6-13-12-22z" fill="#ef6f7e"/><path d="M15 26h.1M25 26h.1" stroke-width="3.5"/><path d="M17.5 29q2.500 2.500 5 0" fill="none" stroke-width="2"/></g></svg><span>ประจำเดือน</span></label></div><div class="opt"><input type="checkbox" id="heart"><label for="heart"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#24365e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 35C1 23 5 7 14 7q5 0 6 6q1-6 6-6c9 0 13 16-6 28z" fill="#f6a9c4"/><path d="M15 19h.1M25 19h.1" stroke-width="3.5"/><path d="M17.5 23q2.500 2.500 5 0" fill="none" stroke-width="2"/></g></svg><span>หัวใจ</span></label></div>
+ </div></div>
+ <details id="symBox"><summary>อาการร่างกาย <span id="symCount"></span></summary><div class="options sym-options"><div class="opt"><input type="checkbox" name="sym" id="sym0" value="ปวดท้อง"><label for="sym0"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#24365e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="20" cy="20" r="15" fill="#f6b8cc"/><path d="M13 21q3-6 7 0t7 0"/></g></svg><span>ปวดท้อง</span></label></div><div class="opt"><input type="checkbox" name="sym" id="sym1" value="ปวดหัว"><label for="sym1"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#24365e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="20" cy="23" r="13" fill="#bcd6f7"/><path d="M8 9l4 4M20 3v5M32 9l-4 4M15 24h.1M25 24h.1"/></g></svg><span>ปวดหัว</span></label></div><div class="opt"><input type="checkbox" name="sym" id="sym2" value="เพลีย"><label for="sym2"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#24365e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="20" cy="20" r="15" fill="#d9d2f3"/><path d="M12 18h6M22 18h6M16 27h8"/></g></svg><span>เพลีย</span></label></div><div class="opt"><input type="checkbox" name="sym" id="sym3" value="เวียนหัว"><label for="sym3"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#24365e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="20" cy="20" r="16" fill="#bcd6f7"/><path d="M20 20c0-3 5-3 5 1s-6 6-10 2-2-12 5-12 12 7 9 13"/></g></svg><span>เวียนหัว</span></label></div><div class="opt"><input type="checkbox" name="sym" id="sym4" value="ไข้"><label for="sym4"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#24365e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="20" cy="20" r="16" fill="#ffd0c2"/><path d="M20 10v14"/><circle cx="20" cy="27" r="3.5" fill="#ef6f7e"/></g></svg><span>ไข้</span></label></div><div class="opt"><input type="checkbox" name="sym" id="sym5" value="เจ็บคอ"><label for="sym5"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#24365e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="20" cy="20" r="16" fill="#f6b8cc"/><path d="M12 14q8 6 16 0M20 20l-4 7h6l-3 6"/></g></svg><span>เจ็บคอ</span></label></div><div class="opt"><input type="checkbox" name="sym" id="sym6" value="หวัด"><label for="sym6"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#24365e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="20" cy="20" r="16" fill="#d8ebff"/><path d="M13 15h.1M27 15h.1M20 19v3"/><path d="M20 24q-7 9 0 9t0-9z" fill="#72b7f2"/></g></svg><span>หวัด</span></label></div><div class="opt"><input type="checkbox" name="sym" id="sym7" value="ปวดหลัง"><label for="sym7"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#24365e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="20" cy="20" r="16" fill="#ffe2b8"/><path d="M22 8q-9 12 0 24M16 14h6M13 20h6M16 26h6"/></g></svg><span>ปวดหลัง</span></label></div><div class="opt"><input type="checkbox" name="sym" id="sym8" value="คัดเต้า"><label for="sym8"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#24365e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="20" cy="20" r="16" fill="#fbd0e0"/><path d="M7 18q1 10 8 9t5-9q-2 8 5 9t8-9"/></g></svg><span>คัดเต้า</span></label></div><div class="opt"><input type="checkbox" name="sym" id="sym9" value="ท้องอืด"><label for="sym9"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#24365e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="20" cy="20" r="16" fill="#d9d2f3"/><circle cx="16" cy="23" r="6"/><circle cx="27" cy="16" r="4"/><circle cx="25" cy="29" r="2"/></g></svg><span>ท้องอืด</span></label></div><div class="opt"><input type="checkbox" name="sym" id="sym10" value="ท้องเสีย"><label for="sym10"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#24365e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="20" cy="20" r="16" fill="#cfeee0"/><path d="M14 10l-3 14M22 10l-3 20M30 12l-3 14"/></g></svg><span>ท้องเสีย</span></label></div><div class="opt"><input type="checkbox" name="sym" id="sym11" value="ท้องผูก"><label for="sym11"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#24365e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="20" cy="20" r="16" fill="#ead9c6"/><path d="M12 14l16 12M28 14L12 26"/></g></svg><span>ท้องผูก</span></label></div><div class="opt"><input type="checkbox" name="sym" id="sym12" value="คลื่นไส้"><label for="sym12"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#24365e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="20" cy="20" r="16" fill="#d4efc4"/><path d="M12 15l5 2-5 2M28 15l-5 2 5 2M12 28q4-4 8 0t8 0"/></g></svg><span>คลื่นไส้</span></label></div><div class="opt"><input type="checkbox" name="sym" id="sym13" value="สิว"><label for="sym13"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#24365e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="20" cy="20" r="16" fill="#ffe4d6"/><path d="M13 16h.1M27 16h.1M15 28q5 3 10 0"/><circle cx="28" cy="23" r="2.500" fill="#ef6f7e" stroke="none"/><circle cx="12" cy="23" r="2" fill="#ef6f7e" stroke="none"/><circle cx="21" cy="9" r="2" fill="#ef6f7e" stroke="none"/></g></svg><span>สิว</span></label></div><div class="opt"><input type="checkbox" name="sym" id="sym14" value="หิวบ่อย"><label for="sym14"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#24365e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="20" cy="20" r="16" fill="#fff0b8"/><path d="M13 10v8q3 4 6 0v-8M16 10v22M28 32V10q-7 6-4 14h4"/></g></svg><span>หิวบ่อย</span></label></div></div></details>
+ <div class="field"><div class="field-head"><b>ยาที่กิน</b></div><div class="options med-options"><div class="opt"><input type="checkbox" name="med" id="med0" value="ยาแก้ปวด"><label for="med0">ยาแก้ปวด</label></div><div class="opt"><input type="checkbox" name="med" id="med1" value="ยาลดไข้"><label for="med1">ยาลดไข้</label></div><div class="opt"><input type="checkbox" name="med" id="med2" value="ยาแก้แพ้"><label for="med2">ยาแก้แพ้</label></div><div class="opt"><input type="checkbox" name="med" id="med3" value="ยาคุม"><label for="med3">ยาคุม</label></div><div class="opt"><input type="checkbox" name="med" id="med4" value="วิตามิน"><label for="med4">วิตามิน</label></div></div><input id="medText" type="text" maxlength="60" aria-label="ยาอื่น ๆ" placeholder="ยาอื่น ๆ"></div>
+ </div>
+ <div class="card"><h3>บันทึก</h3>
+ <div class="bottom-fields"><div class="mini-field"><b>นอนกี่ชั่วโมง</b><div class="sleep-wrap"><input id="sleep" type="number" min="0" max="24" step=".5" placeholder="7.5"><small>ชม.</small></div><div class="sleep-chips" role="group" aria-label="เลือกชั่วโมงนอน"><button type="button" data-sleep="4">4</button><button type="button" data-sleep="5">5</button><button type="button" data-sleep="6">6</button><button type="button" data-sleep="7">7</button><button type="button" data-sleep="8">8</button><button type="button" data-sleep="9">9</button><button type="button" data-sleep="10">10</button></div></div><div class="mini-field"><b>คำของวันนี้</b><input id="word" type="text" maxlength="40" placeholder="วันนี้เป็นวันที่..."></div></div>
  <button id="more-note" type="button" aria-expanded="false">เขียนเพิ่ม</button><textarea id="long" class="hidden" rows="5" aria-label="บันทึกยาว" placeholder="เล่าให้สมุดฟังหน่อย"></textarea>
- <div class="actions"><button class="save" id="save"><svg class="fi" width="18" height="18" viewBox="0 0 40 40" aria-hidden="true"><g stroke="#24365e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 33C2 22 7 8 15 9q4 1 5 5q1-4 5-5c8-1 13 13-5 24z" fill="#f6b8cc"/></g></svg> บันทึกวันนี้</button><button class="clear" id="clear">ล้าง</button></div><button id="del" class="hidden">ลบบันทึกวันนี้</button>
+ </div>
+ <div class="actions"><div id="unsaved" class="hidden" role="status">ยังไม่ได้บันทึก</div><button class="save" id="save"><svg class="fi" width="18" height="18" viewBox="0 0 40 40" aria-hidden="true"><g stroke="#24365e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 33C2 22 7 8 15 9q4 1 5 5q1-4 5-5c8-1 13 13-5 24z" fill="#f6b8cc"/></g></svg> บันทึกวันนี้</button><button class="clear" id="clear">ล้าง</button></div><button id="del" class="hidden">ลบบันทึกวันนี้</button>
 </section>
 <section id="summaryPage" class="hidden">
- <div class="sheet"><div id="cal"></div>
+ <div class="sheet"><div class="subnav"><button class="active" data-tab="cal">ปฏิทิน</button><button data-tab="feel">ความรู้สึก</button><button data-tab="body">ร่างกาย</button></div><div class="card"><div id="cal"></div></div>
+ <div class="card">
  <div class="periods"><button class="active" data-period="monthly">เดือน</button><button data-period="yearly">ปี</button></div>
 <div class="summary-head"><h2 id="sumTitle">สรุปรายวัน</h2><input type="date" id="anchor"></div><div id="rangeHint" class="subtitle" style="margin:-4px 0 10px">แสดงข้อมูลของวันที่เลือก</div>
  <div class="cards"><div class="stat"><strong id="count">0</strong><small>วันที่บันทึก</small></div><div class="stat"><strong id="avgSleep">—</strong><small>นอนเฉลี่ย (ชม.)</small></div><div class="stat"><strong id="cries">0</strong><small>วันที่ร้องไห้</small></div></div>
- <div id="highlight" class="highlight"></div>
+ </div>
+ <div class="card"><h3>รอบเดือนและสัญลักษณ์</h3>
+ <div class="section-title">รอบถัดไป</div><div id="cycle" class="highlight"></div>
  <div class="section-title">สัญลักษณ์</div><div id="markSum"></div>
+ </div>
+ <div class="card"><h3>ความรู้สึก</h3>
  <div class="section-title">อารมณ์</div><div id="moodChart" class="visual-list empty"></div>
  <div class="section-title">ความเครียด</div><div id="stressChart" class="visual-list empty"></div>
  <div class="section-title">ร้องไห้</div><div id="cryChart" class="visual-list empty"></div>
+ </div>
+ <div class="card"><h3>ร่างกายและการนอน</h3>
  <div class="section-title">การนอน</div><div id="sleepSum" class="highlight"></div>
- <div class="section-title">คำของวัน</div><div id="words" class="legend"></div>
+ <div class="section-title">อาการร่างกาย</div><div id="symChart" class="visual-list empty"></div>
+ <div class="section-title">ยาที่กิน</div><div id="medChart" class="visual-list empty"></div>
+ <div class="section-title">การนอนกับความรู้สึก</div><div id="link" class="highlight"></div>
+ </div>
+ <div class="card"><h3>คำของวัน</h3>
+<div id="words" class="legend"></div>
+ </div>
  <details id="more"><summary>ดูบันทึกรายวัน</summary>
- <div class="section-title">บันทึกในช่วงนี้</div><div class="entries" id="entries"><div class="empty">ยังไม่มีข้อมูล</div></div>
+ <input id="search" type="search" placeholder="ค้นหาบันทึกทั้งหมด" aria-label="ค้นหาบันทึก"><div class="section-title">บันทึก</div><div class="entries" id="entries"><div class="empty">ยังไม่มีข้อมูล</div></div>
  <div class="export-row"><button id="export">สำรองข้อมูล</button><button id="importBtn">นำเข้าข้อมูล</button><input type="file" id="importFile" accept=".json" class="hidden"></div>
  </details></div>
 </section>
-</main><footer>เก็บข้อมูลไว้ในเบราว์เซอร์เครื่องนี้ · ไม่ส่งขึ้นเซิร์ฟเวอร์</footer></div>
+</main><footer>เก็บข้อมูลไว้ในเบราว์เซอร์เครื่องนี้ · ไม่ส่งขึ้นเซิร์ฟเวอร์</footer><button id="pinBtn" type="button">ตั้งรหัส PIN</button></div>
+<div id="lock" class="hidden"><div class="card"><h3 id="lockTitle"></h3><input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="รหัส 4 หลัก"><div id="lockMsg" class="subtitle"></div><button id="lockOk" type="button">ตกลง</button><button id="lockCancel" type="button">ยกเลิก</button><button id="forgot" type="button">ลืมรหัส</button></div></div>
 <div id="toast" role="status"></div>
 <script>
 const esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');let timer,drafts={},cur;
 function toast(m){const t=document.getElementById('toast');t.textContent=m;clearTimeout(timer);timer=setTimeout(()=>t.textContent='',2500)}
-const $=id=>document.getElementById(id),KEY='little-checkin-2570-v2';let data={};try{data=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+const $=id=>document.getElementById(id),KEY='little-checkin-2570-v2';let data={},broken=false,raw=null;
+try{raw=localStorage.getItem(KEY);if(raw!==null){const o=JSON.parse(raw);if(!o||typeof o!=='object'||Array.isArray(o))throw 0;data=o}}catch(e){broken=true}
+function persist(next){if(broken){toast('อ่านข้อมูลเดิมไม่ได้ จึงยังไม่เขียนทับ');return false}
+try{localStorage.setItem(KEY,JSON.stringify(next));data=next;return true}catch(e){toast('บันทึกไม่สำเร็จ พื้นที่อาจเต็ม ข้อความยังอยู่ในหน้านี้');return false}}
 const today=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
-$('date').value=today();$('anchor').value=today();let period='monthly';
+let lastDay=today();$('date').value=lastDay;$('date').max=lastDay;$('anchor').value=lastDay;let period='monthly';
 function val(n){return document.querySelector(`input[name="${n}"]:checked`)?.value||''}
 function pick(n,v){document.querySelectorAll(`input[name="${n}"]`).forEach(x=>x.checked=x.value===v)}
-function load(){cur=$('date').value;$('del').classList.toggle('hidden',!data[cur]);let e=drafts[cur]||data[cur]||{};['cry','mood','stress'].forEach(n=>pick(n,e[n]||''));$('sleep').value=e.sleep??'';$('word').value=e.word||'';$('long').value=e.note||'';$('period').checked=!!e.period;$('heart').checked=!!e.heart;openNote(!!e.note);memory()}
+function load(){cur=$('date').value;$('del').classList.toggle('hidden',!data[cur]);let e=drafts[cur]||data[cur]||{};['cry','mood','stress'].forEach(n=>pick(n,e[n]||''));$('sleep').value=e.sleep??'';$('word').value=e.word||'';$('long').value=e.note||'';$('period').checked=!!e.period;$('heart').checked=!!e.heart;pickSym(e.sym);$('symBox').open=!!e.sym;symCount();pickMed(e.med);$('medText').value=e.medText||'';sleepMark();openNote(!!e.note);dirty();memory()}
 $('date').onchange=load;
-$('del').onclick=()=>{const d=$('date').value;if(!data[d]||!confirm('ลบบันทึกของวันที่ '+fmt(d)+' ใช่ไหม ลบแล้วกู้คืนไม่ได้'))return;delete data[d];delete drafts[d];localStorage.setItem(KEY,JSON.stringify(data));load();render();toast('ลบแล้ว')};
+$('del').onclick=()=>{const d=$('date').value;if(!data[d]||!confirm('ลบบันทึกของวันที่ '+fmt(d)+' ใช่ไหม ลบแล้วกู้คืนไม่ได้'))return;const next={...data};delete next[d];if(!persist(next))return;delete drafts[d];storeDrafts();load();render();toast('ลบแล้ว')};
 const flag=id=>$(id).checked?1:'';
+const syms=()=>[...document.querySelectorAll('input[name="sym"]:checked')].map(x=>x.value).join(',');
+const pickSym=v=>document.querySelectorAll('input[name="sym"]').forEach(x=>x.checked=String(v||'').split(',').includes(x.value));
 function marks(e){if(!e||(!e.period&&!e.heart))return '';const icon=id=>document.querySelector(`label[for="${id}"] svg`).outerHTML;return `<span class="marks">${e.period?icon('period'):''}${e.heart?icon('heart'):''}</span>`}
-const keep=()=>{drafts[cur]={cry:val('cry'),mood:val('mood'),stress:val('stress'),sleep:$('sleep').value,word:$('word').value,note:$('long').value,period:flag('period'),heart:flag('heart')}};
-$('writePage').addEventListener('input',e=>{if(e.target.id!=='date')keep()});
-$('save').onclick=()=>{let d=$('date').value;if(!d)return toast('เลือกวันที่ก่อนนะ');let e={cry:val('cry'),mood:val('mood'),stress:val('stress'),sleep:$('sleep').value===''?'':Number($('sleep').value),word:$('word').value.trim(),note:$('long').value.trim(),period:flag('period'),heart:flag('heart')};if(!Object.values(e).some(x=>x!==''))return toast('กรอกข้อมูลอย่างน้อย 1 ช่องก่อนนะ');data[d]=e;delete drafts[d];$('del').classList.remove('hidden');localStorage.setItem(KEY,JSON.stringify(data));$('anchor').value=d;toast('บันทึกเรียบร้อยแล้ว')};
-$('clear').onclick=()=>{['cry','mood','stress'].forEach(n=>pick(n,''));$('sleep').value='';$('word').value='';$('long').value='';$('period').checked=false;$('heart').checked=false;keep()};
-document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));$('writePage').classList.toggle('hidden',b.dataset.page!=='write');$('summaryPage').classList.toggle('hidden',b.dataset.page!=='summary');if(b.dataset.page==='summary')render()});
+function tear(e){if(!e||(e.cry!=='Yes'&&e.cry!=='A little bit'))return '';const drop=c=>`<svg class="${c}" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3C14 12 8 19 8 26a12 11 0 0 0 24 0c0-7-6-14-12-23z" fill="#72b7f2" stroke="#24365e" stroke-width="4" stroke-linejoin="round"/></svg>`;return `<span class="tear">${e.cry==='Yes'?drop('big')+drop('mini'):drop('little')}</span>`}
+const symCount=()=>{const n=document.querySelectorAll('input[name="sym"]:checked').length;$('symCount').textContent=n?`เลือก ${n}`:''};
+const checked=n=>[...document.querySelectorAll(`input[name="${n}"]:checked`)].map(x=>x.value).join(',');
+const read=()=>({cry:val('cry'),mood:val('mood'),stress:val('stress'),sleep:$('sleep').value===''?'':Number($('sleep').value),word:$('word').value.trim(),note:$('long').value.trim(),period:flag('period'),heart:flag('heart'),sym:syms(),med:checked('med'),medText:$('medText').value.trim()});
+const DKEY=KEY+'-drafts',storeDrafts=()=>{try{localStorage.setItem(DKEY,JSON.stringify(drafts))}catch(e){toast('เก็บร่างไม่ได้ อย่าเพิ่งปิดแอป')}};
+try{drafts=JSON.parse(localStorage.getItem(DKEY)||'{}')||{}}catch(e){}
+const FIELDS=['cry','mood','stress','sleep','word','note','period','heart','sym','med','medText'];
+const same=(a,b)=>FIELDS.every(f=>String(a?.[f]??'')===String(b?.[f]??''));
+const dirty=()=>$('unsaved').classList.toggle('hidden',!drafts[cur]);
+const keep=()=>{const e=read();e.word=$('word').value;e.note=$('long').value;if(same(e,data[cur]))delete drafts[cur];else drafts[cur]=e;storeDrafts();dirty()};
+const pickMed=v=>document.querySelectorAll('input[name="med"]').forEach(x=>x.checked=String(v||'').split(',').includes(x.value));
+const sleepMark=()=>document.querySelectorAll('[data-sleep]').forEach(b=>b.classList.toggle('on',b.dataset.sleep===$('sleep').value));
+document.querySelectorAll('[data-sleep]').forEach(b=>b.onclick=()=>{$('sleep').value=b.dataset.sleep;sleepMark();keep()});
+$('sleep').addEventListener('input',sleepMark);
+$('writePage').addEventListener('input',e=>{symCount();if(e.target.id!=='date')keep()});
+$('save').onclick=()=>{let d=$('date').value;if(!d)return toast('เลือกวันที่ก่อนนะ');if($('sleep').validity.badInput)return toast('ชั่วโมงนอนต้องเป็นตัวเลข');let e=read();if(e.sleep!==''&&!(e.sleep>=0&&e.sleep<=24))return toast('ชั่วโมงนอนต้องอยู่ระหว่าง 0–24');if(!Object.values(e).some(x=>x!==''))return toast('กรอกข้อมูลอย่างน้อย 1 ช่องก่อนนะ');if(!persist({...data,[d]:e}))return;delete drafts[d];storeDrafts();dirty();$('del').classList.remove('hidden');$('anchor').value=d;toast('บันทึกเรียบร้อยแล้ว')};
+$('clear').onclick=()=>{if(!confirm('ล้างข้อมูลที่กรอกในหน้านี้ใช่ไหม'))return;['cry','mood','stress'].forEach(n=>pick(n,''));$('sleep').value='';$('word').value='';$('long').value='';$('period').checked=false;$('heart').checked=false;pickSym('');symCount();pickMed('');$('medText').value='';sleepMark();keep()};
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{scrollTo(0,0);document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));$('writePage').classList.toggle('hidden',b.dataset.page!=='write');$('summaryPage').classList.toggle('hidden',b.dataset.page!=='summary');if(b.dataset.page==='summary')render()});
 document.querySelectorAll('.periods button').forEach(b=>b.onclick=()=>{period=b.dataset.period;document.querySelectorAll('.periods button').forEach(x=>x.classList.toggle('active',x===b));render()});$('anchor').onchange=render;
 function dateRange(anchor,p){let d=new Date(anchor+'T12:00:00'),start=new Date(d),end=new Date(d);if(p==='daily'){}else if(p==='monthly'){start=new Date(d.getFullYear(),d.getMonth(),1);end=new Date(d.getFullYear(),d.getMonth()+1,0)}else{start=new Date(d.getFullYear(),0,1);end=new Date(d.getFullYear(),11,31)}let f=x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`;return [f(start),f(end)]}
 const CRY={Yes:'ร้อง','A little bit':'นิดหน่อย',No:'ไม่ได้ร้อง'};
@@ -162,29 +256,41 @@ const iconOf=(n,v)=>{const x=[...document.querySelectorAll(`input[name="${n}"]`)
 const tally=(items,f)=>{const c={};items.forEach(e=>{if(e[f])c[e[f]]=(c[e[f]]||0)+1});return Object.entries(c).sort((a,b)=>b[1]-a[1])};
 function chart(id,field,items){const a=tally(items,field),total=a.reduce((s,x)=>s+x[1],0);$(id).classList.toggle('empty',!a.length);$(id).innerHTML=a.length?a.map(([k,n])=>`<div class="visual-row"><span>${iconOf(field,k)}${esc(field==='cry'?CRY[k]||k:k)}</span><div class="bar"><i style="width:${n/total*100}%"></i></div><b>${n} วัน</b></div>`).join(''):'ยังไม่มีข้อมูลในช่วงนี้'}
 function extras(keys,items){const top=f=>{const a=tally(items,f);return a.length?a.filter(x=>x[1]===a[0][1]).map(x=>esc(x[0])).join(', '):'—'};
-$('highlight').innerHTML=`<div>อารมณ์ที่เจอบ่อย <b>${top('mood')}</b></div><div>ความเครียดที่เจอบ่อย <b>${top('stress')}</b></div>`;
 $('markSum').innerHTML=['period','heart'].map(f=>{const ks=keys.filter(k=>data[k][f]).reverse();let chips;
 if(period==='yearly'){const m={};ks.forEach(k=>{const n=Number(k.slice(5,7))-1;m[n]=(m[n]||0)+1});chips=Object.keys(m).sort((a,b)=>a-b).map(n=>`${new Date(2000,n,1).toLocaleDateString('th-TH',{month:'short'})} <b>${m[n]}</b>`)}else chips=ks.map(k=>Number(k.slice(8)));
 return `<div class="mark-row">${document.querySelector(`label[for="${f}"] svg`).outerHTML}<strong>${ks.length} วัน</strong><div class="legend">${chips.map(c=>`<span class="tag">${c}</span>`).join('')||'<span class="subtitle">—</span>'}</div></div>`}).join('');
 const sl=items.map(x=>x.sleep).filter(x=>typeof x==='number'&&Number.isFinite(x));
-$('sleepSum').innerHTML=sl.length?`<div>น้อยสุด <b>${Math.min(...sl)} ชม.</b></div><div>มากสุด <b>${Math.max(...sl)} ชม.</b></div>`:'ยังไม่มีข้อมูลในช่วงนี้';
+$('sleepSum').innerHTML=sl.length?`<div>นอนเฉลี่ย <b>${(sl.reduce((a,b)=>a+b,0)/sl.length).toFixed(1)} ชม.</b></div>`:'ยังไม่มีข้อมูลในช่วงนี้';
 $('words').innerHTML=keys.slice().reverse().filter(k=>data[k].word).map(k=>`<span class="tag">${esc(fmt(k).slice(0,5))} <b>${esc(data[k].word)}</b></span>`).join('')||'<span class="subtitle">ยังไม่มีข้อมูลในช่วงนี้</span>'}
+function medicines(items){chart('medChart','med',items.flatMap(e=>[...String(e.med||'').split(','),e.medText||''].filter(Boolean).map(v=>({med:v}))))}
+function symptoms(items){const all=items.flatMap(e=>String(e.sym||'').split(',').filter(Boolean).map(v=>({sym:v})));chart('symChart','sym',all)}
+function predict(){const day=k=>Math.round(Date.parse(k+'T00:00:00Z')/864e5),ds=Object.keys(data).filter(k=>data[k].period&&k<=today()).sort().map(day),starts=ds.filter((d,i)=>!i||d-ds[i-1]>2),gaps=starts.slice(1).map((d,i)=>d-starts[i]).filter(g=>g>=15&&g<=60).slice(-6);
+if(!gaps.length)return null;const avg=Math.round(gaps.reduce((a,b)=>a+b,0)/gaps.length),next=starts[starts.length-1]+avg;return {avg,n:gaps.length,left:next-day(today()),date:new Date(next*864e5).toISOString().slice(0,10)}}
+function cycle(){const c=predict();if(!c){$('cycle').textContent='บันทึกวันที่ประจำเดือนมาอย่างน้อย 2 รอบ แล้วจะคาดวันให้';return}
+$('cycle').innerHTML=`<div>คาดว่ารอบถัดไป <b>${fmt(c.date)}</b></div><div>${c.left>0?`อีกประมาณ <b>${c.left} วัน</b>`:c.left===0?'<b>ประมาณวันนี้</b>':`เลยวันคาดมา <b>${-c.left} วัน</b>`} · รอบเฉลี่ย <b>${c.avg} วัน</b> (จาก ${c.n} รอบ)</div><small>เป็นการประมาณ ใช้คุมกำเนิดไม่ได้</small>`}
+function links(){const a=Object.values(data).filter(e=>typeof e.sleep==='number'),low=a.filter(e=>e.sleep<6),ok=a.filter(e=>e.sleep>=6);
+const line=(label,f,test)=>{const pct=g=>{const x=g.filter(e=>e[f]);return x.length<5?null:Math.round(x.filter(test).length/x.length*100)},l=pct(low),o=pct(ok);return l===null||o===null?'':`<div>${label}: นอนน้อยกว่า 6 ชม. <b>${l}%</b> · 6 ชม. ขึ้นไป <b>${o}%</b></div>`};
+const h=line('วันที่ร้องไห้','cry',e=>e.cry!=='No')+line('วันที่เครียด','stress',e=>e.stress!=='สงบ');
+$('link').innerHTML=h?h+'<small>คิดจากข้อมูลทั้งหมด เป็นแค่แนวโน้ม ไม่ได้แปลว่าเป็นสาเหตุ</small>':'ต้องมีทั้งวันที่นอนน้อยกว่า 6 ชม. และ 6 ชม. ขึ้นไป อย่างละ 5 วันก่อน'}
 function fmt(k){let [y,m,d]=k.split('-');return `${d}/${m}/${y}`}
-function calendar(){const c=$('cal');const [y,m]=($('anchor').value||today()).split('-').map(Number);
+function calendar(){const c=$('cal'),next=predict()?.date;let shown=false;const [y,m]=($('anchor').value||today()).split('-').map(Number);
 const title=new Date(y,m-1,1).toLocaleDateString('th-TH',{month:'long',year:'numeric'});
 let h=['อา','จ','อ','พ','พฤ','ศ','ส'].map(x=>`<b>${x}</b>`).join('')+'<i></i>'.repeat(new Date(y,m-1,1).getDay());
 for(let d=1;d<=new Date(y,m,0).getDate();d++){const k=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`,e=data[k];
 const input=[...document.querySelectorAll('input[name="mood"]')].find(x=>x.value===e?.mood);
 const face=input?input.nextElementSibling.querySelector('svg').outerHTML:e?'<svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#24365e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 32l2-8L27 7l6 6-17 17z" fill="#f6b8cc"/></g></svg>':'';
-h+=`<button class="${k===today()?'now':''}" data-day="${k}" ${k>today()?'disabled':''} aria-label="${d} ${title} ${esc(e?.mood||'')}">${d}${face}${marks(e)}</button>`}
-c.innerHTML=`<div class="cal-nav"><button data-step="-1" aria-label="เดือนก่อน">‹</button><b>${title}</b><button data-step="1" aria-label="เดือนถัดไป">›</button></div><div class="cal-grid">${h}</div>`;
+const pred=k===next&&!e?.period;if(pred)shown=true;
+h+=`<button class="${k===today()?'now':''}${pred?' pred':''}" data-day="${k}" ${k>today()?'disabled':''} aria-label="${d} ${title} ${esc(e?.mood||'')}">${d}${face}${marks(e)}${tear(e)}${pred?'<span class="marks"><svg viewBox="0 0 40 40" aria-label="วันคาดรอบ"><path d="M20 4C14 13 8 19 8 26a12 11 0 0 0 24 0c0-7-6-13-12-22z" fill="#fff" stroke="#d9364c" stroke-width="5" stroke-dasharray="7 5"/></svg></span>':''}</button>`}
+c.innerHTML=`<div class="cal-nav"><button data-step="-1" aria-label="เดือนก่อน">‹</button><b>${title}</b><button data-step="1" aria-label="เดือนถัดไป">›</button></div><div class="cal-grid">${h}</div>${shown?'<div class="subtitle cal-note">หยดเส้นประ = วันคาดรอบถัดไป</div>':''}`;
 c.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{const n=new Date(y,m-1+Number(b.dataset.step),1);$('anchor').value=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-01`;render()});
 c.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{$('date').value=b.dataset.day;load();document.querySelector('[data-page="write"]').click()})}
-function render(){calendar();let [from,to]=dateRange($('anchor').value||today(),period);$('rangeHint').textContent=period==='daily'?'แสดงข้อมูลของวันที่เลือก':period==='monthly'?'แสดงข้อมูลทั้งเดือนของวันที่เลือก':'แสดงข้อมูลทั้งปีของวันที่เลือก';let keys=Object.keys(data).filter(k=>k>=from&&k<=to).sort().reverse(),items=keys.map(k=>data[k]);$('sumTitle').textContent={daily:'สรุปรายวัน',monthly:'สรุปรายเดือน',yearly:'สรุปรายปี'}[period];$('count').textContent=keys.length;let sl=items.map(x=>x.sleep).filter(x=>typeof x==='number'&&Number.isFinite(x));$('avgSleep').textContent=sl.length?(sl.reduce((a,b)=>a+b,0)/sl.length).toFixed(1):'—';$('cries').textContent=items.filter(x=>x.cry==='Yes'||x.cry==='A little bit').length;chart('moodChart','mood',items);chart('stressChart','stress',items);chart('cryChart','cry',items);extras(keys,items);$('entries').innerHTML=keys.length?keys.map(k=>{let e=data[k];return `<div class="entry"><div><b>${esc(fmt(k))}</b>${marks(e)}<small>${esc(e.mood||'—')} · ${esc(e.stress||'—')} · ร้องไห้: ${esc({Yes:'ร้อง','A little bit':'นิดหน่อย',No:'ไม่ได้ร้อง'}[e.cry]||'—')} · ${e.sleep!==''&&e.sleep!=null?esc(e.sleep)+' ชม.':'—'} · ${esc(e.word||'—')}</small>${e.note?`<small style="white-space:pre-wrap">${esc(e.note)}</small>`:''}</div><button data-open="${esc(k)}">แก้ไข</button></div>`}).join(''):'<div class="empty">ยังไม่มีข้อมูลในช่วงนี้</div>';document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{$('date').value=b.dataset.open;load();document.querySelector('[data-page="write"]').click()})}
-$('export').onclick=backup;$('backupNow').onclick=backup;
+function render(){calendar();let [from,to]=dateRange($('anchor').value||today(),period);$('rangeHint').textContent=period==='daily'?'แสดงข้อมูลของวันที่เลือก':period==='monthly'?'แสดงข้อมูลทั้งเดือนของวันที่เลือก':'แสดงข้อมูลทั้งปีของวันที่เลือก';let keys=Object.keys(data).filter(k=>k>=from&&k<=to).sort().reverse(),items=keys.map(k=>data[k]);$('sumTitle').textContent={daily:'สรุปรายวัน',monthly:'สรุปรายเดือน',yearly:'สรุปรายปี'}[period];$('count').textContent=keys.length;let sl=items.map(x=>x.sleep).filter(x=>typeof x==='number'&&Number.isFinite(x));$('avgSleep').textContent=sl.length?(sl.reduce((a,b)=>a+b,0)/sl.length).toFixed(1):'—';$('cries').textContent=items.filter(x=>x.cry==='Yes'||x.cry==='A little bit').length;chart('moodChart','mood',items);chart('stressChart','stress',items);chart('cryChart','cry',items);extras(keys,items);symptoms(items);medicines(items);cycle();links();const q=$('search').value.trim().toLowerCase(),list=q?Object.keys(data).filter(k=>{const e=data[k];return [fmt(k),e.mood,e.stress,e.word,e.note,e.sym,e.med,e.medText].join(' ').toLowerCase().includes(q)}).sort().reverse():keys;$('entries').innerHTML=list.length?list.map(k=>{let e=data[k];return `<div class="entry"><div><b>${esc(fmt(k))}</b>${marks(e)}<small>${esc(e.mood||'—')} · ${esc(e.stress||'—')} · ${e.sym?esc(e.sym)+' · ':''}${e.med||e.medText?'ยา: '+esc([e.med,e.medText].filter(Boolean).join(','))+' · ':''}ร้องไห้: ${esc({Yes:'ร้อง','A little bit':'นิดหน่อย',No:'ไม่ได้ร้อง'}[e.cry]||'—')} · ${e.sleep!==''&&e.sleep!=null?esc(e.sleep)+' ชม.':'—'} · ${esc(e.word||'—')}</small>${e.note?`<small style="white-space:pre-wrap">${esc(e.note)}</small>`:''}</div><button data-open="${esc(k)}">แก้ไข</button></div>`}).join(''):'<div class="empty">'+(q?'ไม่พบบันทึกที่ค้นหา':'ยังไม่มีข้อมูลในช่วงนี้')+'</div>';document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{$('date').value=b.dataset.open;load();document.querySelector('[data-page="write"]').click()})}
+$('search').oninput=render;$('export').onclick=backup;$('backupNow').onclick=backup;
 $('later').onclick=()=>{localStorage.setItem('lc-backup',Date.now()-23*864e5);remind()};
 $('more-note').onclick=()=>openNote($('long').classList.contains('hidden'));
-$('memClose').onclick=()=>{memOff=true;memory()};$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{try{let o=JSON.parse(await e.target.files[0].text());if(!o||Array.isArray(o)||typeof o!=='object')throw 0;data={...data,...o};localStorage.setItem(KEY,JSON.stringify(data));render();toast('นำเข้าข้อมูลแล้ว')}catch(x){toast('ไฟล์ไม่ถูกต้อง')}e.target.value=''};
+$('memClose').onclick=()=>{memOff=true;memory()};$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{try{let o=JSON.parse(await e.target.files[0].text());if(!o||Array.isArray(o)||typeof o!=='object')throw 0;const entries=Object.entries(o).filter(([k,v])=>/^\d{4}-\d{2}-\d{2}$/.test(k)&&v&&typeof v==='object'&&!Array.isArray(v));if(!entries.length)throw 0;
+const dup=entries.filter(([k,v])=>data[k]&&!same(data[k],v)).length,over=dup&&confirm(`มี ${dup} วันที่ข้อมูลไม่ตรงกัน\nกด ตกลง = ใช้ข้อมูลจากไฟล์\nกด ยกเลิก = เก็บข้อมูลเดิม (เพิ่มเฉพาะวันใหม่)`);
+const next={...data};entries.forEach(([k,v])=>{if(!next[k]||over)next[k]=v});if(!persist(next)){e.target.value='';return}load();render();toast('นำเข้าข้อมูลแล้ว')}catch(x){toast('ไฟล์ไม่ถูกต้อง')}e.target.value=''};
 function openNote(on){$('long').classList.toggle('hidden',!on);$('more-note').textContent=on?'ซ่อนช่องเขียน':'เขียนเพิ่ม';$('more-note').setAttribute('aria-expanded',on)}
 function memory(){const [y,m,d]=today().split('-').map(Number);let found;
 for(const [yy,mm,label] of [[y,m-1,'เดือนก่อน'],[y-1,m,'ปีก่อน']]){const t=new Date(yy,mm-1,d);if(t.getDate()!==d)continue;
@@ -194,12 +300,34 @@ if(found){const [label,e]=found;$('memText').textContent=`${label}ในวั�
 function remind(){const has=Object.keys(data).length>0;let t=Number(localStorage.getItem('lc-backup'));if(has&&!t){t=Date.now();localStorage.setItem('lc-backup',t)}
 $('remind').classList.toggle('hidden',!has||Date.now()-t<30*864e5)}
 function done(m){localStorage.setItem('lc-backup',Date.now());remind();toast(m)}
-async function backup(){const json=JSON.stringify(data,null,2),day=today();
+async function backup(){const json=broken?raw:JSON.stringify(data,null,2),day=today();
 if(window.showDirectoryPicker){try{const root=await showDirectoryPicker({mode:'readwrite',startIn:'documents'});
 const main=await root.getDirectoryHandle('LittleCheckin',{create:true}),dir=await main.getDirectoryHandle(day,{create:true});
 const w=await (await dir.getFileHandle('backup.json',{create:true})).createWritable();await w.write(json);await w.close();
 return done('สำรองแล้วที่ LittleCheckin/'+day)}catch(e){if(e.name==='AbortError')return}}
 const a=document.createElement('a'),u=URL.createObjectURL(new Blob([json],{type:'application/json'}));a.href=u;a.download=`little-checkin-${day}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);done('ดาวน์โหลดไฟล์สำรองแล้ว')}
-load();render();remind();
+const panels=[...document.querySelectorAll('#summaryPage .card,#more')],where=['cal','feel body','body','feel','body','feel','cal'];
+panels.forEach((el,i)=>el.dataset.in=where[i]);
+function showTab(t){panels.forEach(el=>el.classList.toggle('hidden',!el.dataset.in.split(' ').includes(t)));document.querySelector('.cards').classList.toggle('hidden',t==='body');document.querySelectorAll('.subnav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t))}
+document.querySelectorAll('.subnav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));showTab('cal');
+const PKEY=KEY+'-pin';let mode='',first='',left=0;
+const hash=v=>[...'lc'+v].reduce((h,c)=>Math.imul(h^c.charCodeAt(0),16777619)>>>0,2166136261).toString(36);
+const pinLabel=()=>$('pinBtn').textContent=localStorage.getItem(PKEY)?'ปิดรหัส PIN':'ตั้งรหัส PIN';
+function ask(m,msg=''){mode=m;$('lockTitle').textContent={unlock:'ใส่รหัส PIN',set:'ตั้งรหัส 4 หลัก',again:'ใส่รหัสอีกครั้ง',off:'ใส่รหัสเดิมเพื่อปิด'}[m];$('lockMsg').textContent=msg||(m==='set'?'PIN แค่ล็อกหน้าจอ ไม่ได้เข้ารหัสข้อมูลหรือไฟล์สำรอง':'');$('pin').value='';$('lock').classList.remove('hidden');document.querySelector('.app').style.visibility='hidden';$('lockCancel').classList.toggle('hidden',m==='unlock');$('forgot').classList.toggle('hidden',m!=='unlock');$('pin').focus()}
+function unlock(){mode='';$('lock').classList.add('hidden');document.querySelector('.app').style.visibility='';pinLabel()}
+$('lockOk').onclick=()=>{const v=$('pin').value;if(!/^\d{4}$/.test(v))return $('lockMsg').textContent='ใส่ตัวเลข 4 หลัก';
+if(mode==='set'){first=v;return ask('again')}if(mode==='again'){if(v!==first)return ask('set','รหัสไม่ตรงกัน ลองใหม่');localStorage.setItem(PKEY,hash(v));unlock();return toast('ตั้งรหัสแล้ว')}
+if(hash(v)!==localStorage.getItem(PKEY))return ask(mode,'รหัสไม่ถูกต้อง');if(mode==='off'){localStorage.removeItem(PKEY);toast('ปิดรหัสแล้ว')}unlock()};
+$('pin').onkeydown=e=>{if(e.key==='Enter')$('lockOk').click()};$('lockCancel').onclick=unlock;
+$('forgot').onclick=()=>{if(!confirm('ถ้าลืมรหัส ต้องลบบันทึกทั้งหมดในเครื่องนี้ ต้องการลบใช่ไหม')||!confirm('ยืนยันอีกครั้ง: ลบแล้วกู้คืนได้จากไฟล์สำรองเท่านั้น'))return;[KEY,DKEY,PKEY].forEach(k=>localStorage.removeItem(k));location.reload()};
+$('pinBtn').onclick=()=>ask(localStorage.getItem(PKEY)?'off':'set');
+document.addEventListener('visibilitychange',()=>{if(document.hidden)left=Date.now();else if(localStorage.getItem(PKEY)&&Date.now()-left>6e4)ask('unlock')});
+function newDay(){const t=today();if(t===lastDay)return;const was=$('date').value===lastDay;lastDay=t;$('date').max=t;
+if(was&&!drafts[cur]){$('date').value=t;$('anchor').value=t;load()}else if(was)toast('ขึ้นวันใหม่แล้ว หน้านี้ยังเป็นร่างของเมื่อวาน');render()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)newDay()});setInterval(newDay,60000);
+load();render();remind();pinLabel();
+if(broken){const b=document.createElement('div');b.className='box';b.textContent='อ่านข้อมูลเดิมไม่ได้ แอปจะไม่เขียนทับ กรุณาดาวน์โหลดข้อมูลดิบเก็บไว้ก่อน';
+const x=document.createElement('button');x.textContent='ดาวน์โหลดข้อมูลดิบ';x.onclick=backup;b.append(document.createElement('br'),x);document.querySelector('header').after(b)}
+if(localStorage.getItem(PKEY))ask('unlock');
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
