@@ -79,6 +79,11 @@ summary{cursor:pointer;text-align:center;padding:10px;border:1px solid var(--lin
 .mark-options{display:flex;gap:8px}.mark-options .opt label{width:48px;min-height:44px;padding:0}.mark-options svg{width:28px;height:28px}
 .cal-grid button{position:relative}.marks{position:absolute;top:2px;right:2px;display:flex;flex-direction:column;gap:1px;pointer-events:none}.marks svg,.cal-grid .marks svg{width:11px;height:11px}
 .entry .marks{position:static;display:inline-flex;flex-direction:row;gap:4px;margin-left:6px;vertical-align:middle}.entry .marks svg{width:12px;height:12px}
+.highlight{margin-top:10px;padding:10px 12px;background:#fdeef4;border:1px solid #f6b8cc;border-radius:14px;font-size:13px}
+.mark-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.mark-row>svg{width:28px;height:28px;flex:none}.mark-row strong{min-width:48px;font-size:14px}.mark-row .legend{margin:0;flex:1}
+.visual-row{grid-template-columns:118px 1fr 44px}.visual-row span{display:flex;align-items:center;gap:6px;font-size:13px}.visual-row span svg{width:24px;height:24px;flex:none}.visual-row b{text-align:right;font-size:12px}
+.section-title{font-size:15px;margin-top:20px}#more{margin-top:20px}
+#summaryPage .sheet{background:var(--paper)}
 </style></head>
 <body><div class="app">
 <header><div class="brand"><div class="mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 33C2 22 7 8 15 9q4 1 5 5q1-4 5-5c8-1 13 13-5 24z" fill="#f28fb3" stroke="#24365e" stroke-width="2.5" stroke-linejoin="round"/></svg></div><div><h1>Little Check-in</h1><div class="subtitle">ไดอารี่สั้น ๆ ของวันนี้</div></div></div><div class="deco"><svg width="52" height="52" viewBox="0 0 40 40" aria-hidden="true"><g stroke="#24365e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 30a6 6 0 0 1 0-12 8 8 0 0 1 15-1 7 7 0 0 1 1 13z" fill="#bcd8f8"/><path d="M32 6q1 5 6 6q-5 1-6 6q-1-5-6-6q5-1 6-6z" fill="#f6b8cc"/></g></svg></div></header>
@@ -114,12 +119,18 @@ summary{cursor:pointer;text-align:center;padding:10px;border:1px solid var(--lin
  <div class="actions"><button class="save" id="save"><svg class="fi" width="18" height="18" viewBox="0 0 40 40" aria-hidden="true"><g stroke="#24365e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 33C2 22 7 8 15 9q4 1 5 5q1-4 5-5c8-1 13 13-5 24z" fill="#f6b8cc"/></g></svg> บันทึกวันนี้</button><button class="clear" id="clear">ล้าง</button></div><button id="del" class="hidden">ลบบันทึกวันนี้</button>
 </section>
 <section id="summaryPage" class="hidden">
- <div class="sheet"><div id="cal"></div><details id="more"><summary>ดูรายละเอียด</summary>
+ <div class="sheet"><div id="cal"></div>
  <div class="periods"><button class="active" data-period="monthly">เดือน</button><button data-period="yearly">ปี</button></div>
 <div class="summary-head"><h2 id="sumTitle">สรุปรายวัน</h2><input type="date" id="anchor"></div><div id="rangeHint" class="subtitle" style="margin:-4px 0 10px">แสดงข้อมูลของวันที่เลือก</div>
  <div class="cards"><div class="stat"><strong id="count">0</strong><small>วันที่บันทึก</small></div><div class="stat"><strong id="avgSleep">—</strong><small>นอนเฉลี่ย (ชม.)</small></div><div class="stat"><strong id="cries">0</strong><small>วันที่ร้องไห้</small></div></div>
- <div class="section-title">อารมณ์ในช่วงนี้</div><div id="moodChart" class="visual-list empty">ยังไม่มีข้อมูลในช่วงนี้</div>
- <div class="section-title">ความเครียดในช่วงนี้</div><div id="stressChart" class="visual-list empty">ยังไม่มีข้อมูลในช่วงนี้</div>
+ <div id="highlight" class="highlight"></div>
+ <div class="section-title">สัญลักษณ์</div><div id="markSum"></div>
+ <div class="section-title">อารมณ์</div><div id="moodChart" class="visual-list empty"></div>
+ <div class="section-title">ความเครียด</div><div id="stressChart" class="visual-list empty"></div>
+ <div class="section-title">ร้องไห้</div><div id="cryChart" class="visual-list empty"></div>
+ <div class="section-title">การนอน</div><div id="sleepSum" class="highlight"></div>
+ <div class="section-title">คำของวัน</div><div id="words" class="legend"></div>
+ <details id="more"><summary>ดูบันทึกรายวัน</summary>
  <div class="section-title">บันทึกในช่วงนี้</div><div class="entries" id="entries"><div class="empty">ยังไม่มีข้อมูล</div></div>
  <div class="export-row"><button id="export">สำรองข้อมูล</button><button id="importBtn">นำเข้าข้อมูล</button><input type="file" id="importFile" accept=".json" class="hidden"></div>
  </details></div>
@@ -146,7 +157,18 @@ $('clear').onclick=()=>{['cry','mood','stress'].forEach(n=>pick(n,''));$('sleep'
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));$('writePage').classList.toggle('hidden',b.dataset.page!=='write');$('summaryPage').classList.toggle('hidden',b.dataset.page!=='summary');if(b.dataset.page==='summary')render()});
 document.querySelectorAll('.periods button').forEach(b=>b.onclick=()=>{period=b.dataset.period;document.querySelectorAll('.periods button').forEach(x=>x.classList.toggle('active',x===b));render()});$('anchor').onchange=render;
 function dateRange(anchor,p){let d=new Date(anchor+'T12:00:00'),start=new Date(d),end=new Date(d);if(p==='daily'){}else if(p==='monthly'){start=new Date(d.getFullYear(),d.getMonth(),1);end=new Date(d.getFullYear(),d.getMonth()+1,0)}else{start=new Date(d.getFullYear(),0,1);end=new Date(d.getFullYear(),11,31)}let f=x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`;return [f(start),f(end)]}
-function chart(id,field,items){let c={};items.forEach(e=>{if(e[field])c[e[field]]=(c[e[field]]||0)+1});let a=Object.entries(c).sort((x,y)=>y[1]-x[1]),total=a.reduce((s,x)=>s+x[1],0);$(id).classList.toggle('empty',!a.length);$(id).innerHTML=a.length?a.map(([k,n])=>`<div class="visual-row"><span>${esc(k)}</span><div class="bar"><i style="width:${n/total*100}%"></i></div><b>${n}</b></div>`).join(''):'ยังไม่มีข้อมูลในช่วงนี้'}
+const CRY={Yes:'ร้อง','A little bit':'นิดหน่อย',No:'ไม่ได้ร้อง'};
+const iconOf=(n,v)=>{const x=[...document.querySelectorAll(`input[name="${n}"]`)].find(x=>x.value===v);return x?.nextElementSibling.querySelector('svg')?.outerHTML||''};
+const tally=(items,f)=>{const c={};items.forEach(e=>{if(e[f])c[e[f]]=(c[e[f]]||0)+1});return Object.entries(c).sort((a,b)=>b[1]-a[1])};
+function chart(id,field,items){const a=tally(items,field),total=a.reduce((s,x)=>s+x[1],0);$(id).classList.toggle('empty',!a.length);$(id).innerHTML=a.length?a.map(([k,n])=>`<div class="visual-row"><span>${iconOf(field,k)}${esc(field==='cry'?CRY[k]||k:k)}</span><div class="bar"><i style="width:${n/total*100}%"></i></div><b>${n} วัน</b></div>`).join(''):'ยังไม่มีข้อมูลในช่วงนี้'}
+function extras(keys,items){const top=f=>{const a=tally(items,f);return a.length?a.filter(x=>x[1]===a[0][1]).map(x=>esc(x[0])).join(', '):'—'};
+$('highlight').innerHTML=`<div>อารมณ์ที่เจอบ่อย <b>${top('mood')}</b></div><div>ความเครียดที่เจอบ่อย <b>${top('stress')}</b></div>`;
+$('markSum').innerHTML=['period','heart'].map(f=>{const ks=keys.filter(k=>data[k][f]).reverse();let chips;
+if(period==='yearly'){const m={};ks.forEach(k=>{const n=Number(k.slice(5,7))-1;m[n]=(m[n]||0)+1});chips=Object.keys(m).sort((a,b)=>a-b).map(n=>`${new Date(2000,n,1).toLocaleDateString('th-TH',{month:'short'})} <b>${m[n]}</b>`)}else chips=ks.map(k=>Number(k.slice(8)));
+return `<div class="mark-row">${document.querySelector(`label[for="${f}"] svg`).outerHTML}<strong>${ks.length} วัน</strong><div class="legend">${chips.map(c=>`<span class="tag">${c}</span>`).join('')||'<span class="subtitle">—</span>'}</div></div>`}).join('');
+const sl=items.map(x=>x.sleep).filter(x=>typeof x==='number'&&Number.isFinite(x));
+$('sleepSum').innerHTML=sl.length?`<div>น้อยสุด <b>${Math.min(...sl)} ชม.</b></div><div>มากสุด <b>${Math.max(...sl)} ชม.</b></div>`:'ยังไม่มีข้อมูลในช่วงนี้';
+$('words').innerHTML=keys.slice().reverse().filter(k=>data[k].word).map(k=>`<span class="tag">${esc(fmt(k).slice(0,5))} <b>${esc(data[k].word)}</b></span>`).join('')||'<span class="subtitle">ยังไม่มีข้อมูลในช่วงนี้</span>'}
 function fmt(k){let [y,m,d]=k.split('-');return `${d}/${m}/${y}`}
 function calendar(){const c=$('cal');const [y,m]=($('anchor').value||today()).split('-').map(Number);
 const title=new Date(y,m-1,1).toLocaleDateString('th-TH',{month:'long',year:'numeric'});
@@ -158,7 +180,7 @@ h+=`<button class="${k===today()?'now':''}" data-day="${k}" ${k>today()?'disable
 c.innerHTML=`<div class="cal-nav"><button data-step="-1" aria-label="เดือนก่อน">‹</button><b>${title}</b><button data-step="1" aria-label="เดือนถัดไป">›</button></div><div class="cal-grid">${h}</div>`;
 c.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{const n=new Date(y,m-1+Number(b.dataset.step),1);$('anchor').value=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-01`;render()});
 c.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{$('date').value=b.dataset.day;load();document.querySelector('[data-page="write"]').click()})}
-function render(){calendar();let [from,to]=dateRange($('anchor').value||today(),period);$('rangeHint').textContent=period==='daily'?'แสดงข้อมูลของวันที่เลือก':period==='monthly'?'แสดงข้อมูลทั้งเดือนของวันที่เลือก':'แสดงข้อมูลทั้งปีของวันที่เลือก';let keys=Object.keys(data).filter(k=>k>=from&&k<=to).sort().reverse(),items=keys.map(k=>data[k]);$('sumTitle').textContent={daily:'สรุปรายวัน',monthly:'สรุปรายเดือน',yearly:'สรุปรายปี'}[period];$('count').textContent=keys.length;let sl=items.map(x=>x.sleep).filter(x=>typeof x==='number'&&Number.isFinite(x));$('avgSleep').textContent=sl.length?(sl.reduce((a,b)=>a+b,0)/sl.length).toFixed(1):'—';$('cries').textContent=items.filter(x=>x.cry==='Yes'||x.cry==='A little bit').length;chart('moodChart','mood',items);chart('stressChart','stress',items);$('entries').innerHTML=keys.length?keys.map(k=>{let e=data[k];return `<div class="entry"><div><b>${esc(fmt(k))}</b>${marks(e)}<small>${esc(e.mood||'—')} · ${esc(e.stress||'—')} · ร้องไห้: ${esc({Yes:'ร้อง','A little bit':'นิดหน่อย',No:'ไม่ได้ร้อง'}[e.cry]||'—')} · ${e.sleep!==''&&e.sleep!=null?esc(e.sleep)+' ชม.':'—'} · ${esc(e.word||'—')}</small>${e.note?`<small style="white-space:pre-wrap">${esc(e.note)}</small>`:''}</div><button data-open="${esc(k)}">แก้ไข</button></div>`}).join(''):'<div class="empty">ยังไม่มีข้อมูลในช่วงนี้</div>';document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{$('date').value=b.dataset.open;load();document.querySelector('[data-page="write"]').click()})}
+function render(){calendar();let [from,to]=dateRange($('anchor').value||today(),period);$('rangeHint').textContent=period==='daily'?'แสดงข้อมูลของวันที่เลือก':period==='monthly'?'แสดงข้อมูลทั้งเดือนของวันที่เลือก':'แสดงข้อมูลทั้งปีของวันที่เลือก';let keys=Object.keys(data).filter(k=>k>=from&&k<=to).sort().reverse(),items=keys.map(k=>data[k]);$('sumTitle').textContent={daily:'สรุปรายวัน',monthly:'สรุปรายเดือน',yearly:'สรุปรายปี'}[period];$('count').textContent=keys.length;let sl=items.map(x=>x.sleep).filter(x=>typeof x==='number'&&Number.isFinite(x));$('avgSleep').textContent=sl.length?(sl.reduce((a,b)=>a+b,0)/sl.length).toFixed(1):'—';$('cries').textContent=items.filter(x=>x.cry==='Yes'||x.cry==='A little bit').length;chart('moodChart','mood',items);chart('stressChart','stress',items);chart('cryChart','cry',items);extras(keys,items);$('entries').innerHTML=keys.length?keys.map(k=>{let e=data[k];return `<div class="entry"><div><b>${esc(fmt(k))}</b>${marks(e)}<small>${esc(e.mood||'—')} · ${esc(e.stress||'—')} · ร้องไห้: ${esc({Yes:'ร้อง','A little bit':'นิดหน่อย',No:'ไม่ได้ร้อง'}[e.cry]||'—')} · ${e.sleep!==''&&e.sleep!=null?esc(e.sleep)+' ชม.':'—'} · ${esc(e.word||'—')}</small>${e.note?`<small style="white-space:pre-wrap">${esc(e.note)}</small>`:''}</div><button data-open="${esc(k)}">แก้ไข</button></div>`}).join(''):'<div class="empty">ยังไม่มีข้อมูลในช่วงนี้</div>';document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{$('date').value=b.dataset.open;load();document.querySelector('[data-page="write"]').click()})}
 $('export').onclick=backup;$('backupNow').onclick=backup;
 $('later').onclick=()=>{localStorage.setItem('lc-backup',Date.now()-23*864e5);remind()};
 $('more-note').onclick=()=>openNote($('long').classList.contains('hidden'));
